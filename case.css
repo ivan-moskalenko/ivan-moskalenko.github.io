@@ -1,0 +1,374 @@
+/* Shared layout for case study pages matching Figma specs and reference mechanics. */
+body.case-page {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-weight: 500;
+}
+
+.case-page__main {
+  position: relative;
+  width: 100%;
+  padding: 112px 0 0;
+}
+
+.case-page__brand-name {
+  position: fixed;
+  top: var(--hero-header-top);
+  left: var(--hero-header-inset);
+  z-index: 48;
+  display: inline-block;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--text);
+  transition: opacity 0.3s ease;
+}
+
+.about-intro-visible .case-page__brand-name {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.case-page__content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: min(680px, calc(100% - 48px));
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 0 128px;
+}
+
+.case-page__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  width: 100%;
+}
+
+.case-page__title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 34px;
+  color: var(--text);
+}
+
+.case-page__subtitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text);
+}
+
+.case-page__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.case-page__section-title {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--text);
+}
+
+.case-page__subheading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--text);
+}
+
+.case-page__text {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text);
+}
+
+.case-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0 0 0 24px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text);
+}
+
+.case-page__hypotheses {
+  gap: 16px;
+}
+
+.case-page__idea {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.case-page__idea-label {
+  margin: 0;
+  opacity: 0.4;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.case-page__figure {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 680 / 400;
+  margin: 0;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.case-page__figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* Exact Figma framing crops */
+.case-page__figure--crop-rassvet-hero img {
+  position: absolute;
+  top: -22.5%;
+  left: 0;
+  width: 100%;
+  height: 170%;
+}
+
+.case-page__figure--crop-rassvet-old img {
+  position: absolute;
+  top: -0.04%;
+  left: 0;
+  width: 100%;
+  height: 410.08%;
+}
+
+.case-page__figure--crop-rassvet-logo {
+  background: #3d4729;
+}
+
+.case-page__figure--crop-rassvet-logo img {
+  position: absolute;
+  top: -11%;
+  left: 14.12%;
+  width: 71.76%;
+  height: 122%;
+}
+
+.case-page__figure--crop-rassvet-wireframes img {
+  position: absolute;
+  top: 0;
+  left: -12.42%;
+  width: 121.32%;
+  height: 100%;
+}
+
+.case-page__figure--crop-rassvet-catalog {
+  background: #000000;
+}
+
+.case-page__figure--crop-rassvet-catalog img {
+  position: absolute;
+  top: -12.5%;
+  left: 0;
+  width: 100%;
+  height: 170%;
+}
+
+.case-page__figure--crop-indoorum-bg {
+  background: #c4c4c4;
+}
+
+.case-page__figure--crop-indoorum-locations {
+  background: #c4c4c4;
+}
+
+.case-page__figure--crop-indoorum-locations img {
+  position: absolute;
+  top: -48.32%;
+  left: -49.08%;
+  width: 198.05%;
+  height: 196.54%;
+}
+
+/* Avtomatrica concept pairs and typography/icon sheets */
+.case-page__concepts-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+.case-page__concept-pair {
+  width: 100%;
+  aspect-ratio: 4096 / 1845;
+  margin: 0;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.case-page__concept-pair img,
+.case-page__sheet img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-page__sheet {
+  width: 100%;
+  aspect-ratio: 680 / 997;
+  margin: 0;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+/* Next Case Block */
+.case-page__next-case {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  margin-top: 32px;
+}
+
+.case-page__next-case-title {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.case-page__next-case-link {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.case-page__next-case-preview-wrap {
+  width: 100%;
+  aspect-ratio: 680 / 400;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.case-page__next-case-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-page__next-case-link:hover .case-page__next-case-preview,
+.case-page__next-case-link:focus-visible .case-page__next-case-preview {
+  transform: scale(1.015);
+}
+
+.case-page__next-case-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(416px, 66%);
+  align-items: start;
+  gap: 16px;
+}
+
+.case-page__next-case-project-title {
+  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.case-page__next-case-project-description {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+@media (max-width: 767px) {
+  .case-page__main {
+    padding-top: 132px;
+  }
+
+  .case-page__brand-name {
+    position: absolute;
+    top: 76px;
+    left: 16px;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .about-intro-visible .case-page__brand-name {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .case-page__content {
+    width: calc(100% - 32px);
+    max-width: none;
+    gap: 24px;
+    padding-bottom: 80px;
+  }
+
+  .case-page__intro {
+    gap: 20px;
+  }
+
+  .case-page__title {
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .case-page__section-title,
+  .case-page__next-case-title {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .case-page__concepts-stack {
+    gap: 16px;
+  }
+
+  .case-page__next-case {
+    margin-top: 16px;
+    gap: 20px;
+  }
+
+  .case-page__next-case-link {
+    gap: 16px;
+  }
+
+  .case-page__next-case-bottom {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-page__next-case-preview,
+  .case-page__brand-name {
+    transition: none;
+  }
+}

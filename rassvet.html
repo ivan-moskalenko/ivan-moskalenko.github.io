@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="266x266" href="./assets/icons/apple-touch-icon.png" />
+    <title>Санаторий Рассвет — кейс Ивана Москаленко</title>
+    <meta
+      name="description"
+      content="Кейс Санаторий Рассвет: полный редизайн многостраничного портала (30+ десктопных и мобильных макетов) от UX-прототипов до UI-системы."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <link rel="preload" as="image" href="./assets/images/cases/rassvet/hero.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./case.css" />
+  </head>
+  <body class="case-page home--rebuild home--hero-2026 footer-is-filled">
+    <div class="site-chrome">
+      <div class="site-chrome__bar" aria-hidden="true"></div>
+      <a class="hero__mini-signature" data-back-to-home="" href="./index.html" aria-label="Иван Москаленко — на главную">ИМ</a>
+      <div class="hero__menu-backdrop" aria-hidden="true"></div>
+      <div class="hero__menu-panel" aria-hidden="true"></div>
+      <button
+        class="hero__menu-toggle"
+        type="button"
+        aria-label="Открыть меню"
+        aria-controls="hero-navigation"
+        aria-expanded="false"
+      >
+        <img class="hero__menu-icon" src="./assets/svg/menu-plain.svg" alt="" width="44" height="44" aria-hidden="true" />
+        <img class="hero__close-icon" src="./assets/svg/menu-close.svg" alt="" width="16" height="16" aria-hidden="true" />
+      </button>
+
+      <div class="hero__actions">
+        <a class="hero__button" href="https://t.me/vanmos" target="_blank" rel="noopener noreferrer"><span class="animated-underline">Начать диалог</span></a>
+        <a class="hero__button" href="https://disk.yandex.ru/i/p3_OJeCDXMKfYA" target="_blank" rel="noopener noreferrer"><span class="animated-underline">Резюме</span></a>
+      </div>
+
+      <div class="hero__context-actions">
+        <a class="hero__button" href="https://disk.yandex.ru/i/p3_OJeCDXMKfYA" target="_blank" rel="noopener noreferrer"><span class="animated-underline">Резюме</span></a>
+        <a class="hero__button" href="https://t.me/vanmos" target="_blank" rel="noopener noreferrer"><span class="animated-underline">Начать диалог</span></a>
+      </div>
+
+      <p class="hero__availability">
+        <img class="hero__availability-dot" src="./assets/svg/status-dot-mobile.svg" alt="" width="6" height="6" />
+        Открыт к работе
+      </p>
+
+      <nav class="hero__side-nav" id="hero-navigation" aria-label="Навигация по сайту">
+        <a data-back-to-home="" href="./index.html#about">Кто я</a>
+        <a data-back-to-home="" href="./index.html#projects">Кейсы</a>
+        <a data-back-to-home="" href="./index.html#concepts">Идеи</a>
+        <a data-back-to-home="" href="./index.html#behance">Behance</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+
+    <main class="case-page__main">
+      <a class="case-page__brand-name" data-back-to-home="" href="./index.html">Иван Москаленко,<br />UX/UI дизайнер</a>
+
+      <article class="case-page__content">
+        <header class="case-page__intro">
+          <h1 class="case-page__title">Санаторий Рассвет</h1>
+          <p class="case-page__subtitle">
+            Полный редизайн многостраничного портала (30+ десктопных и мобильных макетов): переработал визуальную подачу, упростил навигацию по 10+ направлениям отдыха и сократил путь от выбора номера до заявки.
+          </p>
+        </header>
+
+        <figure class="case-page__figure case-page__figure--crop-rassvet-hero">
+          <img
+            src="./assets/images/cases/rassvet/hero.png"
+            alt="Главный экран обновлённого сайта Санатория Рассвет на ноутбуке"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </figure>
+
+        <section class="case-page__section">
+          <h2 class="case-page__section-title">О проекте</h2>
+          <p class="case-page__text">
+            Санаторий «Рассвет» (г. Бердск, Новосибирская область) - крупный загородный комплекс с лечебной базой, SPA-центром, акватермальным комплексом и отдельным эко-отелем «Лес и река» в сосновом бору. Старый сайт выполнял роль цифровой визитки, но морально устарел и не справлялся с потоком услуг и сценариями бронирования.
+          </p>
+        </section>
+
+        <figure class="case-page__figure">
+          <img
+            src="./assets/images/cases/rassvet/stats-phone.png"
+            alt="Мобильный экран с ключевыми цифрами санатория: 25+ лет заботы, 12+ га соснового бора"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <section class="case-page__section">
+          <h2 class="case-page__section-title">Слабые места старого сайта</h2>
+          <ul class="case-page__list">
+            <li>Перегруженная шапка и навигация: 10 пунктов в верхнем меню («Эко-отель», «Лечение», «Размещение», «Цены», «Туры выходного дня», «Акции», «Спа-центр», «Акватермальный комплекс», «О нас») без четкой иерархии рассеивали внимание на первом экране.</li>
+            <li>Визуальный шум и устаревшая эстетика: кислотно-зеленые и оранжевые плашки спорили с фотографиями природы и интерьеров, лишая бренд ощущения спокойного загородного отдыха.</li>
+            <li>Хаос в целевых действиях (CTA): на одном экране конкурировали сразу три кнопки («Забронировать» в шапке, дублирующая кнопка по центру, «Подробнее» на баннере и плавающий виджет «Купить сертификат» в углу).</li>
+            <li>Сложный подбор размещения: пользователям было неудобно сравнивать корпуса, коттеджи и номера с разными параметрами вместимости и удобств.</li>
+          </ul>
+        </section>
+
+        <figure class="case-page__figure case-page__figure--crop-rassvet-old">
+          <img
+            src="./assets/images/cases/rassvet/old-site.png"
+            alt="Старая версия сайта Санатория Рассвет"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <section class="case-page__section">
+          <h2 class="case-page__section-title">Вводные и нюансы</h2>
+          <ul class="case-page__list">
+            <li>Большой объем контента: более 30 уникальных страниц и разделов (от программ лечения и калькулятора путевок до афиши, фитобара и прайсов), которые нельзя было просто вырезать из структуры.</li>
+            <li>Разнородная аудитория: сайт должен быть одинаково понятен как старшему поколению, приезжающему на санаторное лечение, так и молодым парам или семьям, выбирающим уикенд в эко-отеле.</li>
+            <li>Сохранение узнаваемости: требовалось обновить подачу логотипа и фирменных цветов (переход к природному оливково-хвойному оттенку), не теряя преемственности бренда.</li>
+          </ul>
+        </section>
+
+        <figure class="case-page__figure case-page__figure--crop-rassvet-logo">
+          <img
+            src="./assets/images/cases/rassvet/logo.png"
+            alt="Обновлённый логотип Рассвет — Отдых без спешки"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <section class="case-page__section">
+          <h2 class="case-page__section-title">Задачи проекта</h2>
+          <ul class="case-page__list">
+            <li>Упаковать многопрофильный санаторий и эко-отель в единую, «воздушную» цифровую экосистему со слоганом «Отдых без спешки».</li>
+            <li>Выстроить прозрачную систему навигации и поиск по сайту, разделив информационные разделы и коммерческие сценарии (бронирование, калькулятор путевки).</li>
+            <li>Внедрить удобную фильтрацию номерного фонда, чтобы сократить время от захода на сайт до выбора конкретного дома или номера.</li>
+            <li>Спроектировать полноценную мобильную версию для всех страниц портала.</li>
+          </ul>
+        </section>
+
+        <section class="case-page__section">
+          <h2 class="case-page__section-title">Зона ответственности</h2>
+          <p class="case-page__text">
+            Я вел проект от этапа UX-проектирования до финальных UI-макетов.<br />
+            В мою работу входило:
+          </p>
+          <ul class="case-page__list">
+            <li>Проектирование архитектуры и вайрфреймов (прототипов) для всех 30+ разделов сайта.</li>
+            <li>Обновление визуальной айдентики (адаптация знака, подборка природной цветовой палитры, типографика и иконографика).</li>
+            <li>Дизайн десктопной и мобильной версий всех страниц, включая калькулятор путевок, карточки коттеджей, расписания, отзывы и FAQ.</li>
+            <li>Подготовка макетов и библиотеки компонентов к верстке.</li>
+          </ul>
+        </section>
+
+        <figure class="case-page__figure">
+          <img
+            src="./assets/images/cases/rassvet/mobile-trio.png"
+            alt="Три мобильных экрана портала Санатория Рассвет"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <section class="case-page__section case-page__hypotheses">
+          <h2 class="case-page__section-title">Предположения перед стартом</h2>
+          <div class="case-page__idea">
+            <p class="case-page__idea-label">Идея 1</p>
+            <p class="case-page__text">
+              Если заменить агрессивные ярко-зеленые и оранжевые акценты на спокойную природную палитру (глубокий хвойный, теплый бежевый, много белого воздуха), это снизит визуальную усталость и повысит доверие к санаторию как к месту премиального отдыха.
+            </p>
+          </div>
+          <div class="case-page__idea">
+            <p class="case-page__idea-label">Идея 2</p>
+            <p class="case-page__text">
+              Если развести в шапке вспомогательные инструменты («Калькулятор путевки», поиск, версия для слабовидящих) и главные CTA («Заказать звонок», «Онлайн-бронирование»), пользователь перестанет теряться на первом экране.
+            </p>
+          </div>
+          <div class="case-page__idea">
+            <p class="case-page__idea-label">Идея 3</p>
+            <p class="case-page__text">
+              Если добавить в раздел «Номера» многоуровневый фильтр (Корпус, Тип, Вместимость, Удобства) и вынести ключевые параметры (площадь, цена, спальные места) прямо в превью карточки, гости будут быстрее находить подходящее размещение.
+            </p>
+          </div>
+          <div class="case-page__idea">
+            <p class="case-page__idea-label">Идея 4</p>
+            <p class="case-page__text">
+              Если структурировать отзывы по тематикам («Про тишину и покой», «Про персонал», «Про территорию») и добавить интерактивный блок FAQ на ключевые страницы, снизится количество однотипных вопросов в колл-центр.
+            </p>
+          </div>
+        </section>
+
+        <section class="case-page__section">
+          <h2 class="case-page__section-title">Что было сделано</h2>
+        </section>
+
+        <section class="case-page__section">
+          <h3 class="case-page__subheading">1. Масштабное UX-прототипирование (30+ экранов)</h3>
+          <p class="case-page__text">
+            Перед отрисовкой визуала собрал единый каркас всего портала в Figma. Продумал логику переходов между главной страницей, разделами санатория, эко-отелем «Лес и река», акватермальным комплексом, калькулятором путевки и информационными страницами, чтобы ни один сценарий не заходил в тупик.
+          </p>
+        </section>
+
+        <figure class="case-page__figure case-page__figure--crop-rassvet-wireframes">
+          <img
+            src="./assets/images/cases/rassvet/wireframes.png"
+            alt="Структура и UX-прототипы 30+ экранов портала в Figma"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <section class="case-page__section">
+          <h3 class="case-page__subheading">2. Новая визуальная подача и типографика</h3>
+          <p class="case-page__text">
+            Отказался от тяжелых цветных плашек старой версии в пользу чистого белого фона, мягких градиентов и акцентного оливково-хвойного цвета. Для заголовков выбрал характерный геометрический гротеск, который задает современную эстетику и при этом легко считывается на любом устройстве.
+          </p>
+        </section>
+
+        <figure class="case-page__figure">
+          <img
+            src="./assets/images/cases/rassvet/uikit.png"
+            alt="Цветовая палитра, типографика и UI-компоненты Санатория Рассвет"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <section class="case-page__section">
+          <h3 class="case-page__subheading">3. Удобный каталог номеров и коттеджей</h3>
+          <ul class="case-page__list">
+            <li>Внедрил компактный фильтр по 4 параметрам (корпус, тип размещения, вместимость, удобства), который удобно сворачивается на мобильных экранах.</li>
+            <li>Сделал акцент на визуальную подачу объектов (например, наглядные карточки коттеджей с индикатором количества свободных вариантов).</li>
+            <li>Вынес главные характеристики и стоимость за сутки на первый план в виде чистой таблицы без лишнего текста.</li>
+          </ul>
+        </section>
+
+        <figure class="case-page__figure case-page__figure--crop-rassvet-catalog">
+          <img
+            src="./assets/images/cases/rassvet/catalog-phone.png"
+            alt="Мобильный каталог номеров и фильтры размещения"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <section class="case-page__section">
+          <h3 class="case-page__subheading">4. Социальное доказательство и снятие возражений</h3>
+          <ul class="case-page__list">
+            <li>Тематические отзывы: вместо сплошной ленты разделил отзывы гостей по смысловым тегам («Про тишину и покой», «Про персонал», «Про территорию») с подвязкой рейтингов с внешних площадок.</li>
+            <li>Блок FAQ: добавил лаконичный аккордеон с ответами на частые вопросы (документы для заезда, как работает шведский стол, наличие бассейна), разгрузив менеджеров от рутинных консультаций.</li>
+          </ul>
+        </section>
+
+        <figure class="case-page__figure">
+          <img
+            src="./assets/images/cases/rassvet/reviews-laptop.png"
+            alt="Страница отзывов клиентов и блока FAQ на ноутбуке"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <section class="case-page__section">
+          <h3 class="case-page__subheading">5. Полная адаптация под смартфоны</h3>
+          <p class="case-page__text">
+            Спроектировал мобильные версии для каждого из 30+ десктопных экранов (от главного экрана с крупными цифрами преимуществ «25+ лет заботы», «12+ га соснового бора» до сложных таблиц цен и фильтров).
+          </p>
+        </section>
+
+        <figure class="case-page__figure">
+          <img
+            src="./assets/images/cases/rassvet/mobile-grid.png"
+            alt="Коллаж из более чем 30 мобильных экранов Санатория Рассвет"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <section class="case-page__section">
+          <h2 class="case-page__section-title">Итоги работы</h2>
+          <ul class="case-page__list">
+            <li>Единый визуальный язык и библиотека компонентов: отрисовано более 60 уникальных экранов (30+ десктопных и 30+ мобильных) в общей сетке и стилистике.</li>
+            <li>Понятная структура: 10+ разрозненных направлений санатория и эко-отеля объединены в логичную архитектуру с быстрым доступом к калькулятору путевки и бронированию.</li>
+            <li>Современное позиционирование: сайт избавился от визуальных шаблонов «советских здравниц» и теперь транслирует атмосферу современного загородного курорта.</li>
+          </ul>
+        </section>
+
+        <figure class="case-page__figure">
+          <img
+            src="./assets/images/cases/rassvet/cottages.png"
+            alt="Карточка коттеджей эко-отеля — 8 на выбор"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <section class="case-page__section">
+          <h2 class="case-page__section-title">Выводы по проекту</h2>
+          <p class="case-page__text">
+            Главный вызов проекта - масштаб и разнородность контента: нужно было подружить медицинские программы санатория, прайс-листы и эстетику современного загородного эко-отеля в рамках одного интерфейса. Работа над вайрфреймами всех страниц до старта чистового дизайна полностью себя окупила, так как позволила сохранить единую логику блоков на всех 30+ экранах и избежать переделок на этапе финализации.
+          </p>
+        </section>
+
+        <section class="case-page__next-case" aria-label="Следующий проект">
+          <h2 class="case-page__next-case-title">Следующий кейс</h2>
+          <a class="case-page__next-case-link" href="./indoorum.html" aria-label="Открыть следующий кейс: INDOORUM">
+            <div class="case-page__next-case-preview-wrap">
+              <img
+                class="case-page__next-case-preview"
+                src="./assets/images/projects/indoorum-1.png"
+                alt="Превью кейса INDOORUM"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="case-page__next-case-bottom">
+              <p class="case-page__next-case-project-title"><span class="animated-underline">INDOORUM</span></p>
+              <p class="case-page__next-case-project-description">
+                Создал с нуля дизайн десктопной версии сайта для агентства indoor-рекламы в спорте
+              </p>
+            </div>
+          </a>
+        </section>
+      </article>
+    </main>
+
+    <footer id="contacts" class="portfolio-footer is-filled" aria-label="Контакты">
+      <div class="portfolio-footer__frame">
+        <div class="portfolio-footer__grid">
+          <a class="portfolio-footer__cell" href="https://t.me/vanmos" target="_blank" rel="noopener noreferrer">
+            <span class="portfolio-footer__link-text">Telegram</span>
+            <span class="portfolio-footer__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="portfolio-footer__cell" href="mailto:Ivan.mos@mail.ru">
+            <span class="portfolio-footer__link-text">Email</span>
+            <span class="portfolio-footer__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="portfolio-footer__cell" href="https://t.me/vanya_sites" target="_blank" rel="noopener noreferrer">
+            <span class="portfolio-footer__link-text">Канал</span>
+            <span class="portfolio-footer__arrow" aria-hidden="true">→</span>
+          </a>
+          <a
+            class="portfolio-footer__cell"
+            href="https://max.ru/u/f9LHodD0cOLI03wFv4UjkyPbNGid8O-5NXmhseB7-Fw5f6hR7ylUu7Z3GUI"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="portfolio-footer__link-text">Max</span>
+            <span class="portfolio-footer__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="portfolio-footer__star" aria-hidden="true">
+          <img src="./assets/svg/footer-star.svg" alt="" width="462" height="463" />
+        </div>
+      </div>
+    </footer>
+
+    <script src="./main.js" defer></script>
+  </body>
+</html>
