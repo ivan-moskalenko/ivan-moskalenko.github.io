@@ -1,0 +1,76 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 706px;
+  height: 706px;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+.logo-canvas {
+  position: relative;
+  width: 706px;
+  height: 706px;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+.logo-frame {
+  position: absolute;
+  left: calc(50% + 0.5px);
+  top: calc(50% + 0.05px);
+  width: 515px;
+  height: 127.752px;
+  transform: translate(-50%, -50%);
+  perspective: 1100px;
+}
+
+.logo-inner {
+  position: absolute;
+  left: 0;
+  top: -13.4px;
+  width: 514.85px;
+  height: 170.083px;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  animation: logoSpin360 6s linear infinite;
+}
+
+.letters {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 514.85px;
+  height: 170.083px;
+}
+
+.doors-stage {
+  position: absolute;
+  left: 169.984px;
+  top: 0;
+  width: 130.789px;
+  height: 170.083px;
+}
+
+.doors {
+  display: block;
+  width: 130.789px;
+  height: 170.083px;
+}
+
+@keyframes logoSpin360 {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}

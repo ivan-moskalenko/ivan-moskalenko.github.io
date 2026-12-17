@@ -1,0 +1,194 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 706px;
+  height: 706px;
+  overflow: hidden;
+  background-color: #1f1f21;
+}
+
+.logo-canvas {
+  position: relative;
+  width: 706px;
+  height: 706px;
+  overflow: hidden;
+  background-color: #1f1f21;
+}
+
+.grid-backdrop {
+  position: absolute;
+  left: 45px;
+  top: -98.93px;
+  width: 616px;
+  height: 903.467px;
+  background-color: #1f1f21;
+}
+
+.tile {
+  position: absolute;
+  width: 67.375px;
+  height: 67.375px;
+  overflow: hidden;
+  background-color: #1f1f21;
+  transform-origin: center center;
+  animation: tileCycle 5s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+}
+
+/* Columns */
+.c1 { left: 122px; }
+.c2 { left: 253.54px; }
+.c3 { left: 385.08px; }
+.c4 { left: 516.63px; }
+
+/* Rows */
+.r1 { top: 70.48px; }
+.r2 { top: 169.93px; }
+.r3 { top: 269.39px; }
+.r4 { top: 368.85px; }
+.r5 { top: 468.31px; }
+.r6 { top: 567.77px; }
+
+.full-icon {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.box {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rot-180 {
+  flex: none;
+  width: 100cqw;
+  height: 100cqh;
+  transform: rotate(180deg);
+}
+
+.flip-x {
+  flex: none;
+  width: 100cqw;
+  height: 100cqh;
+  transform: scaleX(-1);
+}
+
+.rot-90 {
+  flex: none;
+  width: 100cqh;
+  height: 100cqw;
+  transform: rotate(90deg);
+}
+
+.rot-n90 {
+  flex: none;
+  width: 100cqh;
+  height: 100cqw;
+  transform: rotate(-90deg);
+}
+
+.rot-n90-flip {
+  flex: none;
+  width: 100cqh;
+  height: 100cqw;
+  transform: rotate(-90deg) scaleX(-1);
+}
+
+.rot-180-flip {
+  flex: none;
+  width: 100cqw;
+  height: 100cqh;
+  transform: rotate(-180deg) scaleX(-1);
+}
+
+.rot-121 {
+  flex: none;
+  width: 62.7991px;
+  height: 38.7376px;
+  transform: rotate(-121.92deg);
+}
+
+/* Exact Figma insets */
+.inset-01 { inset: 29.34% 12.38% 29.52% 12.38%; }
+.inset-02 { inset: 29.52% 9.02% 29.96% 8.57%; }
+.inset-03 { inset: 22.86% 9.52% 23.24% 8.84%; }
+.inset-04 { inset: 20.48% 10.48% 20.58% 9.86%; }
+.inset-05 { inset: 13.8% 17.14% 13.81% 17.73%; }
+.inset-06 { inset: 29.52% 4.63% 29.91% 4.77%; }
+.inset-07 { inset: 12.45% 9.17% 11.9% 9.05%; }
+.inset-08 { inset: 17.62% 17.71% 17.76% 17.62%; }
+.inset-09 { inset: 9.05% 20.47% 8.78% 20.29%; }
+.inset-10 { inset: 16.19% 16.2% 16.62% 16.67%; }
+.inset-11 { inset: 21.43% 21.8% 21.78% 21.43%; }
+.inset-12 { inset: -4.75% 0.72% -4.76% 1.19%; }
+.inset-14 { inset: 21.62% 21.61% 21.43% 21.43%; }
+.inset-15 { inset: 22.81% 8.1% 22.94% 8.15%; }
+.inset-17 { inset: 22.38% 22.38% 22.26% 22.54%; }
+.inset-18 { inset: 19.52% 17.11% 19.13% 17.14%; }
+.inset-19 { inset: 24.29% 9.7% 23.96% 10%; }
+.inset-20 { inset: 20.95% 13.82% 21.19% 14.29%; }
+.inset-21 { inset: 19.73% 24.29% 19.85% 24.79%; }
+.inset-22 { inset: 15.72% 17.26% 15.92% 17.14%; }
+.inset-23 { inset: 12.15% 18.9% 12.86% 19.05%; }
+.inset-24 { inset: 27.62% 9.52% 27.63% 10%; }
+
+/* Chaotic / staggered reveal delays (~2.0s total assembly) */
+.d-01 { animation-delay: 0.08s; }
+.d-02 { animation-delay: 0.64s; }
+.d-03 { animation-delay: 0.22s; }
+.d-04 { animation-delay: 1.08s; }
+.d-05 { animation-delay: 0.88s; }
+.d-06 { animation-delay: 0.14s; }
+.d-07 { animation-delay: 1.24s; }
+.d-08 { animation-delay: 0.48s; }
+.d-09 { animation-delay: 0.34s; }
+.d-10 { animation-delay: 1.38s; }
+.d-11 { animation-delay: 0.04s; }
+.d-12 { animation-delay: 0.78s; }
+.d-13 { animation-delay: 1.16s; }
+.d-14 { animation-delay: 0.42s; }
+.d-15 { animation-delay: 0.96s; }
+.d-16 { animation-delay: 0.28s; }
+.d-17 { animation-delay: 0.56s; }
+.d-18 { animation-delay: 1.48s; }
+.d-19 { animation-delay: 0.18s; }
+.d-20 { animation-delay: 0.82s; }
+.d-21 { animation-delay: 1.32s; }
+.d-22 { animation-delay: 0.70s; }
+.d-23 { animation-delay: 1.56s; }
+.d-24 { animation-delay: 0.52s; }
+
+@keyframes tileCycle {
+  0% {
+    opacity: 0;
+    transform: scale(0.68);
+  }
+  10%,
+  68% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: scale(0.68);
+  }
+}

@@ -1,0 +1,96 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 706px;
+  height: 706px;
+  overflow: hidden;
+  background-color: #f4f4f4;
+}
+
+.logo-canvas {
+  position: relative;
+  width: 706px;
+  height: 706px;
+  overflow: hidden;
+  background-color: #f4f4f4;
+}
+
+.circle-wrap {
+  position: absolute;
+  inset: 66.93% 66.15% 5.68% 5.67%;
+  transform-origin: 12% 88%;
+  animation: circlePulse 5.2s ease-in-out infinite;
+}
+
+.circle {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  animation: circleSpin 9s linear infinite;
+}
+
+.title {
+  position: absolute;
+  inset: 5.74% 30.88% 79.53% 5.67%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 66.926px;
+  line-height: 0;
+  letter-spacing: -0.7314px;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.word {
+  line-height: 57px;
+  white-space: pre;
+}
+
+.word-event {
+  animation: wordReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.word-tech {
+  animation: wordReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+@keyframes circleSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes circlePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.65);
+  }
+}
+
+@keyframes wordReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(11px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

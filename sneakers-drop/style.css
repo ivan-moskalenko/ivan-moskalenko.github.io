@@ -1,0 +1,737 @@
+@font-face {
+  font-family: "Furore";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/Furore.woff") format("woff");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fce5bd;
+  font-family: "Geologica", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+.viewport {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.stage-scaler {
+  width: 581px;
+  height: 908px;
+  transform-origin: center center;
+  will-change: transform;
+  flex-shrink: 0;
+}
+
+/* Exact 581 x 908 frame from Figma */
+.stage-frame {
+  position: relative;
+  width: 581px;
+  height: 908px;
+  background: #fce7bd;
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+}
+
+/* Phone Mockup */
+.phone-shell {
+  position: absolute;
+  left: calc(50% - 0.09px);
+  top: calc(50% + 0.47px);
+  transform: translate(-50%, -50%);
+  width: 354.817px;
+  height: 766.934px;
+  background: #ffffff;
+  border: 5.289px solid #000000;
+  border-radius: 44.077px;
+  overflow: hidden;
+}
+
+/* Status Bar */
+.status-bar {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 0.07px);
+  transform: translateX(-50%);
+  width: 341.443px;
+  height: 56.032px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.status-left {
+  flex: 1 0 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 11.381px;
+  padding-top: 0.875px;
+}
+
+.status-time {
+  display: inline-block;
+  width: 47.277px;
+  height: 18.385px;
+  line-height: 18.385px;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 14.883px;
+  letter-spacing: -0.2802px;
+  color: #000000;
+}
+
+.status-spacer {
+  position: relative;
+  width: 109.437px;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.dynamic-island {
+  position: absolute;
+  left: calc(50% + 0.08px);
+  top: calc(50% - 0.03px);
+  transform: translate(-50%, -50%);
+  width: 80.66px;
+  height: 30.413px;
+  background: #000000;
+  border-radius: 24.683px;
+}
+
+.status-right {
+  flex: 1 0 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 24.514px;
+  padding-top: 1.751px;
+}
+
+.status-icons {
+  display: block;
+  width: 69.453px;
+  height: 11.381px;
+}
+
+/* Shared Brand Logo */
+.brand-logo {
+  position: absolute;
+  left: 13.66px;
+  top: 70.96px;
+  font-family: "Geologica", sans-serif;
+  font-weight: 400;
+  font-size: 20.166px;
+  line-height: normal;
+  letter-spacing: -1.0083px;
+  color: #000000;
+  white-space: nowrap;
+  z-index: 25;
+  will-change: transform, opacity;
+}
+
+.brand-dot {
+  color: #f25614;
+}
+
+/* Shared Header Right Settings Button */
+.settings-btn {
+  position: absolute;
+  left: 227.88px;
+  top: 55.97px;
+  width: 52.01px;
+  height: 52.01px;
+  z-index: 25;
+  opacity: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.settings-circle {
+  position: absolute;
+  inset: 0;
+  width: 52.01px;
+  height: 52.01px;
+  display: block;
+}
+
+.settings-hex {
+  position: absolute;
+  left: 15.86px;
+  top: 15.87px;
+  width: 20.275px;
+  height: 20.275px;
+  display: block;
+}
+
+/* Morphing Selected Avatar (Alien) */
+.morph-avatar {
+  position: absolute;
+  left: calc(50% + 0.09px - 84.311px);
+  top: calc(50% - 0.16px - 84.311px);
+  width: 168.622px;
+  height: 168.622px;
+  z-index: 26;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.morph-avatar-bg {
+  position: absolute;
+  inset: 0;
+  width: 168.622px;
+  height: 168.622px;
+  display: block;
+}
+
+.morph-avatar-icon {
+  position: absolute;
+  left: 56.2px;
+  top: 52.78px;
+  width: 56.205px;
+  height: 63.059px;
+  display: block;
+}
+
+/* Screens */
+.screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: opacity, transform;
+}
+
+.screen-1 {
+  z-index: 10;
+}
+
+.screen-2 {
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* ==================== SCREEN 1 ==================== */
+.s1-title {
+  position: absolute;
+  left: calc(50% - 0.41px);
+  top: 136px;
+  transform: translateX(-50%);
+  font-family: "Furore", sans-serif;
+  font-weight: 400;
+  font-size: 57.882px;
+  line-height: 0.81;
+  color: #131313;
+  text-align: center;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.s1-subtitle {
+  position: absolute;
+  left: calc(50% + 6.09px);
+  top: 244px;
+  transform: translateX(-50%);
+  font-family: "Geologica", sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: normal;
+  letter-spacing: -0.75px;
+  color: #454545;
+  text-align: center;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+/* Avatar Carousel */
+.carousel-viewport {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 0.16px);
+  transform: translateY(-50%);
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  will-change: transform, opacity;
+}
+
+.carousel-track {
+  display: flex;
+  align-items: center;
+  gap: 8.474px;
+  will-change: transform;
+}
+
+.avatar-item {
+  position: relative;
+  width: 168.622px;
+  height: 168.622px;
+  flex-shrink: 0;
+  will-change: transform, opacity;
+}
+
+.avatar-bg {
+  position: absolute;
+  inset: 0;
+  width: 168.622px;
+  height: 168.622px;
+  display: block;
+}
+
+.avatar-icon {
+  position: absolute;
+  display: block;
+}
+
+.icon-0 {
+  left: 49.79px;
+  top: 46.58px;
+  width: 69.058px;
+  height: 69.058px;
+}
+
+.icon-1 {
+  left: 50.59px;
+  top: 50.59px;
+  width: 67.452px;
+  height: 67.452px;
+}
+
+.icon-2 {
+  left: 56.2px;
+  top: 52.78px;
+  width: 56.205px;
+  height: 63.059px;
+}
+
+.icon-3 {
+  left: 45.77px;
+  top: 45.77px;
+  width: 77.088px;
+  height: 77.088px;
+}
+
+.icon-4 {
+  left: 41.76px;
+  top: 41.76px;
+  width: 85.118px;
+  height: 85.118px;
+}
+
+/* Avatar Label */
+.avatar-label-wrap {
+  position: absolute;
+  left: calc(50% + 0.09px);
+  top: 508.5px;
+  width: 240px;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.avatar-label {
+  display: inline-block;
+  font-family: "Geologica", sans-serif;
+  font-weight: 500;
+  font-size: 24.076px;
+  line-height: 0.87;
+  letter-spacing: -1.2038px;
+  color: #000000;
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+/* Dots (4 light circles + 1 sliding dark pill) */
+.s1-dots {
+  position: absolute;
+  left: calc(50% - 0.41px);
+  top: 539px;
+  transform: translateX(-50%);
+  width: 86px;
+  height: 7px;
+  will-change: transform, opacity;
+}
+
+.dot-circle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d6d6d6;
+  will-change: transform;
+}
+
+.dot-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 7px;
+  border-radius: 3.5px;
+  background: #181a19;
+  z-index: 2;
+  will-change: transform;
+}
+
+/* Hint */
+.s1-hint {
+  position: absolute;
+  left: calc(50% - 0.41px);
+  top: 566px;
+  transform: translateX(-50%);
+  font-family: "Geologica", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: normal;
+  letter-spacing: -0.7px;
+  color: #a2a2a2;
+  text-align: center;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+/* CTA Button */
+.cta-btn {
+  position: absolute;
+  left: calc(50% + 0.09px);
+  top: 695px;
+  transform: translateX(-50%);
+  width: 312.989px;
+  height: 51.19px;
+  background: #1e2021;
+  border: none;
+  border-radius: 121px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+.cta-btn span {
+  font-family: "Geologica", sans-serif;
+  font-weight: 500;
+  font-size: 14.626px;
+  line-height: normal;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* ==================== SCREEN 2 ==================== */
+.s2-heading {
+  position: absolute;
+  inset: 0;
+  perspective: 750px;
+  pointer-events: none;
+}
+
+.s2-line {
+  position: absolute;
+  left: 13.22px;
+  font-family: "Furore", sans-serif;
+  font-weight: 400;
+  font-size: 57.882px;
+  line-height: 0.81;
+  color: #131313;
+  white-space: nowrap;
+  transform-style: preserve-3d;
+}
+
+.s2-line-1 { top: 149.42px; }
+.s2-line-2 { top: 198.34px; }
+.s2-line-3 { top: 247.27px; }
+
+.char-3d {
+  display: inline-block;
+  opacity: 0;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  will-change: transform, opacity;
+}
+
+/* Drop Card Group */
+.drop-card-group {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.drop-card-bg {
+  position: absolute;
+  left: 50%;
+  top: 314.27px;
+  transform: translateX(-50%);
+  width: 328.371px;
+  height: 316.471px;
+  border-radius: 35.261px;
+  background: linear-gradient(to right, #f12711, #f5af19);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Stats Pill */
+.stats-pill {
+  position: absolute;
+  left: 22.04px;
+  top: 323.08px;
+  width: 167.491px;
+  height: 59.063px;
+  border-radius: 2203.835px;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(0.882px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 0 20px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.stat-item span {
+  font-family: "Geologica", sans-serif;
+  font-weight: 500;
+  font-size: 17.631px;
+  line-height: normal;
+  letter-spacing: -0.8815px;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.stat-heart {
+  width: 17px;
+  height: 15px;
+  display: block;
+}
+
+.stat-bag {
+  width: 14px;
+  height: 17px;
+  display: block;
+}
+
+/* Price */
+.drop-price {
+  position: absolute;
+  left: 324.46px;
+  top: 342.03px;
+  transform: translateX(-100%);
+  font-family: "Geologica", sans-serif;
+  font-weight: 500;
+  font-size: 24.076px;
+  line-height: 0.87;
+  letter-spacing: -1.2038px;
+  color: #ffffff;
+  text-align: right;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Sneaker */
+.sneaker-wrap {
+  position: absolute;
+  left: -37.02px;
+  top: 354.81px;
+  width: 414.992px;
+  height: 214.321px;
+  pointer-events: none;
+  opacity: 0;
+  perspective: 900px;
+  will-change: transform, opacity;
+}
+
+.sneaker-rocker {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform-origin: 50% 55%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.sneaker-img {
+  position: absolute;
+  left: 0;
+  top: -48.83%;
+  width: 100%;
+  height: 193.63%;
+  max-width: none;
+  display: block;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Bottom Title */
+.drop-title {
+  position: absolute;
+  left: 30.85px;
+  top: 570.79px;
+  font-family: "Geologica", sans-serif;
+  font-weight: 500;
+  font-size: 24.076px;
+  line-height: 0.87;
+  letter-spacing: -1.2038px;
+  color: #ffffff;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Bottom Arrow Button */
+.arrow-btn {
+  position: absolute;
+  left: 259px;
+  top: 554px;
+  width: 59.063px;
+  height: 59.063px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.arrow-circle {
+  position: absolute;
+  inset: 0;
+  width: 59.063px;
+  height: 59.063px;
+  display: block;
+}
+
+.arrow-icon {
+  position: absolute;
+  left: 26.66px;
+  top: 24.9px;
+  width: 5.069px;
+  height: 10.138px;
+  display: block;
+}
+
+/* Timer Row */
+.timer-row {
+  position: absolute;
+  inset: 0;
+  perspective: 750px;
+  pointer-events: none;
+}
+
+.timer-col {
+  position: absolute;
+  top: 648.37px;
+  font-family: "Furore", sans-serif;
+  font-weight: 400;
+  font-size: 67.54px;
+  line-height: 0.85355;
+  color: #131313;
+  white-space: nowrap;
+  transform-style: preserve-3d;
+}
+
+.timer-col-h { left: 13.22px; }
+.timer-col-m { left: 127.82px; }
+.timer-col-s { left: 244.19px; }
+
+.timer-char {
+  display: inline-block;
+  opacity: 0;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+/* Timer Labels */
+.timer-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.timer-label {
+  position: absolute;
+  font-family: "Geologica", sans-serif;
+  font-weight: 400;
+  font-size: 11.019px;
+  line-height: normal;
+  letter-spacing: -0.551px;
+  color: #000000;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.label-hours { left: 18.51px; top: 725.06px; }
+.label-minutes { left: 127.82px; top: 726.82px; }
+.label-seconds { left: 244.19px; top: 726.82px; }
+
+/* Finger Touch Indicator (Screen 1 only) */
+.touch-finger {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 42px;
+  height: 42px;
+  margin-left: -21px;
+  margin-top: -21px;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.touch-finger-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  border: 2px solid rgba(19, 19, 19, 0.25);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+}
+
+.touch-finger-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+}

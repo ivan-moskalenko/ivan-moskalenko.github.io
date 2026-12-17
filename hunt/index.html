@@ -1,0 +1,2249 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HUNT — Анимация мобильного приложения</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-outer: #fce5bd;
+      --bg-stage: #fce5bd;
+      --accent-red: #e5251b;
+      --text-dark: #131313;
+      --text-muted: #646464;
+      --card-bg: #f8f8f8;
+      --card-border: #efefef;
+      --font-display: "Bounded", "Unbounded", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-outer);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    .viewport {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-scaler {
+      width: 581px;
+      height: 908px;
+      transform-origin: center center;
+      will-change: transform;
+      flex-shrink: 0;
+    }
+
+    /* Exact 581 x 908 frame from Figma */
+    .stage-frame {
+      position: relative;
+      width: 581px;
+      height: 908px;
+      background: var(--bg-stage);
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Camera wrapper for zoom transitions */
+    .camera-rig {
+      position: absolute;
+      inset: 0;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    /* Phone Mockup (352.668 x 766.041) */
+    .phone-shell {
+      position: absolute;
+      left: calc(50% - 0.17px);
+      top: calc(50% + 0.02px);
+      transform: translate(-50%, -50%);
+      width: 352.668px;
+      height: 766.041px;
+      background: #ffffff;
+      border: 5.29px solid #000000;
+      border-radius: 36.134px;
+      overflow: hidden;
+      perspective: 1200px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+    }
+
+    .phone-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #ffffff;
+      border-radius: 30.8px;
+    }
+
+    /* Dynamic Island */
+    .dynamic-island {
+      position: absolute;
+      left: 50%;
+      top: 9.16px;
+      transform: translateX(-50%);
+      width: 109.125px;
+      height: 31.798px;
+      background: #000000;
+      border-radius: 54.924px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    /* Screen Layers */
+    .screen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+
+    /* ================= SCREEN 1: SPLASH (hunt ani1) ================= */
+    .screen-splash {
+      background: #ffffff;
+      z-index: 10;
+    }
+
+    .splash-logo-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .splash-mark {
+      width: 55.4px;
+      height: 56.8px;
+      display: block;
+    }
+
+    .splash-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 37.818px;
+      line-height: 1.1;
+      color: var(--text-dark);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+
+    /* ================= SCREEN 2: MENU (hunt ani2 / ani7) ================= */
+    .screen-menu {
+      background: #ffffff;
+      z-index: 15;
+    }
+
+    .menu-red-arc {
+      position: absolute;
+      left: -187.41px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 231.258px;
+      height: 466.851px;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .menu-close-btn {
+      position: absolute;
+      left: 257.04px;
+      top: 55.42px;
+      width: 68.655px;
+      height: 68.655px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-close-circle {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .menu-close-x {
+      position: relative;
+      width: 10.84px;
+      height: 10.84px;
+      z-index: 2;
+    }
+
+    .menu-profile-pill {
+      position: absolute;
+      left: 84.55px;
+      top: 192px;
+      width: 184.29px;
+      height: 68.655px;
+    }
+
+    .menu-profile-pill-bg {
+      position: absolute;
+      left: 46.98px;
+      top: 0;
+      width: 137.309px;
+      height: 68.655px;
+      background: #f6f6f6;
+      border-radius: 46.252px;
+    }
+
+    .menu-profile-avatar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 68.655px;
+      height: 68.655px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .menu-profile-text {
+      position: absolute;
+      left: 83.11px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .greeting-sub {
+      font-weight: 500;
+      font-size: 11.563px;
+      line-height: 1.15;
+      color: var(--text-muted);
+    }
+
+    .greeting-name {
+      font-weight: 500;
+      font-size: 14.454px;
+      line-height: 1.15;
+      color: #000000;
+    }
+
+    .menu-nav {
+      position: absolute;
+      left: 50%;
+      top: 324px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      width: 240px;
+    }
+
+    .menu-nav-item {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 25.294px;
+      line-height: 1.05;
+      color: var(--text-dark);
+      text-align: center;
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    .menu-logout-btn {
+      position: absolute;
+      left: 16.39px;
+      top: 688.48px;
+      width: 309.307px;
+      height: 50.588px;
+      background: #f3f3f3;
+      border-radius: 14.454px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 14.454px;
+      color: #000000;
+    }
+
+    /* ================= SCREEN 3: HOME FEED (hunt ani3 / ani6) ================= */
+    .screen-home {
+      background: #ffffff;
+      z-index: 20;
+    }
+
+    .home-header-profile {
+      position: absolute;
+      left: 16.39px;
+      top: 55.42px;
+      width: 184.29px;
+      height: 68.655px;
+    }
+
+    .home-profile-bg {
+      position: absolute;
+      left: 46.98px;
+      top: 0;
+      width: 137.309px;
+      height: 68.655px;
+      background: #f6f6f6;
+      border-radius: 46.252px;
+    }
+
+    .home-profile-avatar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 68.655px;
+      height: 68.655px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .home-profile-text {
+      position: absolute;
+      left: 83.11px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .home-filter-btn {
+      position: absolute;
+      left: 257.04px;
+      top: 55.42px;
+      width: 68.655px;
+      height: 68.655px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid #f0f0f0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .filter-line {
+      width: 13.008px;
+      height: 5.781px;
+      display: block;
+    }
+
+    .filter-line.bottom {
+      transform: rotate(180deg);
+    }
+
+    .home-title {
+      position: absolute;
+      left: 16.39px;
+      top: 158.76px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 28.907px;
+      line-height: 1.1;
+      color: var(--text-dark);
+    }
+
+    .home-search-btn {
+      position: absolute;
+      left: 257.04px;
+      top: 147.92px;
+      width: 68.655px;
+      height: 86.722px;
+      background: #000000;
+      border-radius: 14.454px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .home-search-btn img {
+      width: 14.454px;
+      height: 15.177px;
+    }
+
+    .home-chips {
+      position: absolute;
+      left: 16.39px;
+      top: 251.98px;
+      display: flex;
+      gap: 10.84px;
+      align-items: center;
+    }
+
+    .chip {
+      background: #f6f6f6;
+      border: 0.723px solid var(--card-border);
+      border-radius: 10.84px;
+      height: 38.302px;
+      padding: 0 14.454px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7.949px;
+      font-weight: 500;
+      font-size: 11.563px;
+      color: #000000;
+      white-space: nowrap;
+    }
+
+    .chip img {
+      width: 14.454px;
+      height: 14.454px;
+    }
+
+    .section-header {
+      position: absolute;
+      left: 16.39px;
+      width: 309.22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-header.vacancies-hdr {
+      top: 319px;
+    }
+
+    .section-header.recs-hdr {
+      top: 584px;
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 18.067px;
+      color: #000000;
+    }
+
+    .section-more {
+      font-weight: 500;
+      font-size: 11.563px;
+      color: var(--text-muted);
+    }
+
+    .vacancies-viewport {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 357.5px;
+      height: 206px;
+      overflow: hidden;
+    }
+
+    .vacancies-track {
+      position: absolute;
+      left: 16.39px;
+      top: 0;
+      display: flex;
+      gap: 10.84px;
+      will-change: transform;
+    }
+
+    .vacancy-card {
+      width: 143.813px;
+      height: 198.014px;
+      border-radius: 25.294px;
+      padding: 14.454px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+      will-change: transform;
+      transform-style: preserve-3d;
+    }
+
+    .vacancy-card.light {
+      background: var(--card-bg);
+      border: 0.723px solid var(--card-border);
+      color: #000000;
+    }
+
+    .vacancy-card.dark {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .vc-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .vc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44.806px;
+    }
+
+    .vc-logo-circle {
+      width: 44.806px;
+      height: 44.806px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .vc-logo-circle.yellow {
+      background: #ffdd2d;
+      box-shadow: none;
+    }
+
+    .vc-salary {
+      font-weight: 500;
+      font-size: 13.008px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .vc-salary .muted {
+      color: rgba(0, 0, 0, 0.4);
+    }
+
+    .vacancy-card.dark .vc-salary .muted {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .vc-company {
+      font-weight: 700;
+      font-size: 18.067px;
+      line-height: 1.15;
+    }
+
+    .vc-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 14.454px;
+    }
+
+    .vc-role {
+      font-weight: 500;
+      font-size: 14.454px;
+      line-height: 1.2;
+      color: #020202;
+    }
+
+    .vacancy-card.dark .vc-role {
+      color: #ffffff;
+    }
+
+    .vc-applied {
+      font-weight: 500;
+      font-size: 11.563px;
+      color: var(--text-muted);
+    }
+
+    .vacancy-card.dark .vc-applied {
+      color: #939393;
+    }
+
+    .recs-viewport {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 622.72px;
+      height: 120px;
+      overflow: hidden;
+    }
+
+    .recs-track {
+      position: absolute;
+      left: 16.39px;
+      top: 0;
+      display: flex;
+      gap: 10.84px;
+      will-change: transform;
+    }
+
+    .rec-card {
+      width: 143.813px;
+      height: 109.125px;
+      background: var(--card-bg);
+      border: 0.723px solid var(--card-border);
+      border-radius: 25.294px;
+      padding: 13.73px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .rec-icons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .rec-badge {
+      width: 34.689px;
+      height: 34.689px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rec-badge.blue {
+      background: #0085ff;
+    }
+
+    .rec-badge.green {
+      background: #27ae60;
+    }
+
+    .rec-badge.red {
+      background: #e5251b;
+    }
+
+    .rec-arrow-btn {
+      width: 34.689px;
+      height: 34.689px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rec-cat {
+      font-weight: 500;
+      font-size: 11.563px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rec-count {
+      font-weight: 600;
+      font-size: 14.454px;
+      color: #020202;
+    }
+
+    /* ================= BOTTOM SHEETS: SEARCH (ani4), FILTERS (ani5), DETAIL (ani9) ================= */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.08);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 28;
+    }
+
+    .bottom-sheet {
+      position: absolute;
+      left: 0;
+      top: 48.19px;
+      width: 342.088px;
+      height: 750.864px;
+      z-index: 30;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .sheet-svg-bg {
+      position: absolute;
+      left: -5.29px;
+      top: 0;
+      width: 353.391px;
+      height: 750.864px;
+      pointer-events: none;
+    }
+
+    .sheet-notch-close {
+      position: absolute;
+      left: 155.14px;
+      top: 7.23px;
+      width: 32.521px;
+      height: 32.521px;
+      border-radius: 50%;
+      background: #f6f6f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: background-color 0.15s ease;
+    }
+
+    .sheet-notch-close svg path {
+      transition: stroke 0.15s ease;
+    }
+
+    .sheet-notch-close.is-pressed {
+      background: #000000;
+    }
+
+    .sheet-notch-close.is-pressed svg path {
+      stroke: #ffffff;
+    }
+
+    .sheet-title {
+      position: absolute;
+      left: 50%;
+      top: 74px;
+      transform: translateX(-50%);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 28.907px;
+      line-height: 1.2;
+      color: var(--text-dark);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Search Sheet (hunt ani4) */
+    .search-input-box {
+      position: absolute;
+      left: 16.39px;
+      top: 131.53px;
+      width: 309.307px;
+      height: 65.041px;
+      background: #f8f8f8;
+      border: 0.723px solid #f1f1f1;
+      border-radius: 14.454px;
+      display: flex;
+      align-items: center;
+      padding: 0 14.45px;
+      gap: 11.5px;
+    }
+
+    .search-input-placeholder {
+      flex: 1;
+      font-weight: 500;
+      font-size: 11.563px;
+      color: #888888;
+      white-space: nowrap;
+    }
+
+    .search-section-hdr {
+      position: absolute;
+      left: 16.39px;
+      width: 309.38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-section-hdr.recent {
+      top: 226px;
+    }
+
+    .search-section-hdr.popular {
+      top: 405px;
+    }
+
+    .search-clear {
+      font-weight: 500;
+      font-size: 11.563px;
+      color: var(--text-muted);
+    }
+
+    .search-list {
+      position: absolute;
+      left: 16.39px;
+      width: 309.38px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .search-list.recent-list {
+      top: 266px;
+    }
+
+    .search-list.popular-list {
+      top: 443px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 13.7px;
+      font-weight: 500;
+      font-size: 11.563px;
+      color: #141414;
+    }
+
+    .search-row-text {
+      flex: 1;
+    }
+
+    .search-divider {
+      position: absolute;
+      left: 16.39px;
+      top: 375.79px;
+      width: 309.307px;
+      height: 1px;
+      background: #efefef;
+    }
+
+    /* Filter Sheet (hunt ani5) */
+    .filter-label {
+      position: absolute;
+      left: 16.39px;
+      font-weight: 700;
+      font-size: 18.067px;
+      color: #000000;
+    }
+
+    .filter-select-row {
+      position: absolute;
+      left: 16.39px;
+      width: 309.307px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 0.723px solid #efefef;
+      font-weight: 500;
+      font-size: 11.563px;
+      color: #5f5f5f;
+    }
+
+    .filter-select-row.spec {
+      top: 171px;
+    }
+
+    .filter-select-row.city {
+      top: 552px;
+    }
+
+    .salary-widget {
+      position: absolute;
+      left: 16.39px;
+      top: 266px;
+      width: 309.307px;
+      height: 130px;
+    }
+
+    .histogram {
+      position: absolute;
+      left: 60.21px;
+      top: 0;
+      width: 195px;
+      height: 48px;
+      display: flex;
+      align-items: flex-end;
+      gap: 4.336px;
+    }
+
+    .hist-bar {
+      width: 3.613px;
+      background: #ebebeb;
+      border-radius: 1.5px;
+      transform-origin: bottom center;
+      will-change: transform, background-color;
+    }
+
+    .slider-track-bg {
+      position: absolute;
+      left: 0;
+      top: 47.6px;
+      width: 309.307px;
+      height: 3.613px;
+      background: #eeeeee;
+      border-radius: 2px;
+    }
+
+    .slider-track-active {
+      position: absolute;
+      left: 68px;
+      top: 47.6px;
+      width: 178px;
+      height: 3.613px;
+      background: #000000;
+      border-radius: 2px;
+    }
+
+    .slider-thumb {
+      position: absolute;
+      top: 36px;
+      width: 26.739px;
+      height: 26.739px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid #000000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+
+    .slider-thumb.left {
+      left: 57.32px;
+    }
+
+    .slider-thumb.right {
+      left: 236.55px;
+    }
+
+    .slider-values {
+      position: absolute;
+      left: 10.84px;
+      top: 73.6px;
+      width: 289.07px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .salary-pill {
+      width: 109.847px;
+      height: 38.302px;
+      background: #f6f6f6;
+      border: 0.723px solid var(--card-border);
+      border-radius: 10.84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 11.563px;
+      color: #000000;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-format-chips {
+      position: absolute;
+      left: 16.39px;
+      top: 445.17px;
+      display: flex;
+      gap: 10.84px;
+    }
+
+    .filter-apply-btn {
+      position: absolute;
+      left: 17.11px;
+      top: 645.58px;
+      width: 309.307px;
+      height: 50.588px;
+      background: #0d0d0d;
+      border-radius: 14.454px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 14.454px;
+      color: #ffffff;
+    }
+
+    /* ================= SCREEN 4: FAVORITES (hunt ani8) ================= */
+    .screen-favorites {
+      background: #ffffff;
+      z-index: 25;
+    }
+
+    .fav-back-btn {
+      position: absolute;
+      left: 16.39px;
+      top: 48.19px;
+      width: 68.655px;
+      height: 68.655px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fav-title {
+      position: absolute;
+      left: 16.39px;
+      top: 163.09px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 28.907px;
+      line-height: 1.1;
+      color: var(--text-dark);
+    }
+
+    .fav-search-btn {
+      position: absolute;
+      left: 257.04px;
+      top: 130.57px;
+      width: 68.655px;
+      height: 86.722px;
+      background: #f8f8f8;
+      border: 0.723px solid #eeeeee;
+      border-radius: 14.454px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fav-list {
+      position: absolute;
+      left: 16.39px;
+      top: 246.2px;
+      width: 309.307px;
+      display: flex;
+      flex-direction: column;
+      gap: 14.45px;
+    }
+
+    .fav-card {
+      width: 309.307px;
+      height: 144.536px;
+      background: var(--card-bg);
+      border: 0.723px solid var(--card-border);
+      border-radius: 25.294px;
+      padding: 13.73px;
+      position: relative;
+      will-change: transform, opacity;
+    }
+
+    .fav-card-top {
+      display: flex;
+      align-items: center;
+      gap: 15.17px;
+    }
+
+    .fav-logo-circle {
+      width: 44.806px;
+      height: 44.806px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fav-company {
+      flex: 1;
+      font-weight: 500;
+      font-size: 14.454px;
+      color: #000000;
+    }
+
+    .fav-bookmark {
+      width: 44.806px;
+      height: 44.806px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fav-card-mid {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 15px;
+    }
+
+    .fav-role {
+      font-weight: 700;
+      font-size: 18.067px;
+      color: #000000;
+    }
+
+    .fav-salary {
+      font-weight: 500;
+      font-size: 13.008px;
+      color: #000000;
+    }
+
+    .fav-salary .muted {
+      color: rgba(0, 0, 0, 0.4);
+    }
+
+    .fav-card-date {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      font-weight: 500;
+      font-size: 11.563px;
+      color: #6c6c6c;
+    }
+
+    /* ================= SCREEN 5: VACANCY DETAIL (hunt ani9) ================= */
+    .screen-detail {
+      background: #efefef;
+      z-index: 35;
+    }
+
+    .detail-sheet {
+      position: absolute;
+      left: 0;
+      top: 48.19px;
+      width: 342.088px;
+      height: 718px;
+      will-change: transform;
+    }
+
+    .detail-content {
+      position: relative;
+      z-index: 2;
+      padding: 41.9px 16.39px 0;
+    }
+
+    .detail-company-row {
+      display: flex;
+      align-items: center;
+      gap: 14.45px;
+    }
+
+    .detail-logo-box {
+      width: 83.831px;
+      height: 83.831px;
+      background: #f6f6f6;
+      border: 0.723px solid #f5f5f5;
+      border-radius: 25.294px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .detail-company-name {
+      font-weight: 500;
+      font-size: 14.454px;
+      color: #000000;
+    }
+
+    .detail-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 28.907px;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-top: 16px;
+    }
+
+    .detail-chips {
+      display: flex;
+      gap: 9.4px;
+      margin-top: 12px;
+    }
+
+    .detail-map-card {
+      position: relative;
+      width: 309.307px;
+      height: 74.436px;
+      border-radius: 14.454px;
+      border: 0.723px solid #eeeeee;
+      overflow: hidden;
+      margin-top: 21.68px;
+      background: #d9d9d9;
+    }
+
+    .detail-map-img {
+      position: absolute;
+      width: 205.74%;
+      height: 806.8%;
+      left: -52.87%;
+      top: -353.4%;
+      max-width: none;
+    }
+
+    .detail-map-pin {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 17px;
+      height: 22px;
+    }
+
+    .detail-salary-row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .detail-salary {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 28.907px;
+      line-height: 1.15;
+      color: var(--text-dark);
+      white-space: nowrap;
+    }
+
+    .detail-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      font-size: 11.563px;
+      color: #141414;
+      white-space: nowrap;
+    }
+
+    .detail-desc-block {
+      margin-top: 22px;
+    }
+
+    .detail-h3 {
+      font-weight: 700;
+      font-size: 18.067px;
+      color: #000000;
+      margin-bottom: 10px;
+    }
+
+    .detail-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-bullets li {
+      position: relative;
+      padding-left: 17.34px;
+      font-weight: 400;
+      font-size: 11.563px;
+      line-height: 1.5;
+      color: #676767;
+    }
+
+    .detail-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 4.336px;
+      height: 4.336px;
+      border-radius: 50%;
+      background: #131313;
+    }
+
+    .detail-bottom-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 97.562px;
+      background: #ffffff;
+      border-top: 0.723px solid var(--card-border);
+      padding: 17.34px 16.39px 0;
+      display: flex;
+      gap: 10.84px;
+      z-index: 10;
+    }
+
+    .detail-cta-primary {
+      width: 151.04px;
+      height: 50.588px;
+      background: #0d0d0d;
+      border-radius: 14.454px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 14.454px;
+      color: #ffffff;
+    }
+
+    .detail-cta-secondary {
+      width: 151.04px;
+      height: 50.588px;
+      background: #fafafa;
+      border: 0.723px solid #eeeeee;
+      border-radius: 14.454px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 14.454px;
+      color: #000000;
+    }
+
+    /* ================= TOUCH FINGER INDICATOR ================= */
+    .touch-finger {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      margin-top: -17px;
+      border-radius: 50%;
+      background: rgba(19, 19, 19, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 80;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .touch-ripple {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid rgba(229, 37, 27, 0.55);
+      opacity: 0;
+      transform: scale(0.6);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="viewport">
+    <div class="stage-scaler" id="stageScaler">
+      <div class="stage-frame" id="stageFrame">
+        <div class="camera-rig" id="cameraRig">
+          <div class="phone-shell" id="phoneShell">
+            <div class="phone-inner" id="phoneInner">
+              <div class="dynamic-island" aria-hidden="true"></div>
+
+              <!-- 1. SPLASH SCREEN (hunt ani1) -->
+              <section class="screen screen-splash" id="screenSplash">
+                <div class="splash-logo-wrap" id="splashLogoWrap">
+                  <img class="splash-mark" id="splashMark" src="assets/hunt-logo-mark.svg" alt="HUNT logo" width="55" height="57" />
+                  <div class="splash-wordmark" id="splashWordmark">HUNT</div>
+                </div>
+              </section>
+
+              <!-- 2. MENU SCREEN (hunt ani2 & ani7) -->
+              <section class="screen screen-menu" id="screenMenu">
+                <img class="menu-red-arc" id="menuRedArc" src="assets/red-arc.svg" alt="" width="231" height="467" />
+
+                <div class="menu-close-btn" id="menuCloseBtn">
+                  <img class="menu-close-circle" src="assets/circle-btn.svg" alt="" width="69" height="69" />
+                  <img class="menu-close-x" src="assets/close-x.svg" alt="" width="11" height="11" />
+                </div>
+
+                <div class="menu-profile-pill" id="menuProfilePill">
+                  <div class="menu-profile-pill-bg"></div>
+                  <img class="menu-profile-avatar" src="assets/avatar.webp" alt="Александр" width="69" height="69" />
+                  <div class="menu-profile-text">
+                    <span class="greeting-sub">Салют</span>
+                    <span class="greeting-name">Александр</span>
+                  </div>
+                </div>
+
+                <nav class="menu-nav" id="menuNav">
+                  <div class="menu-nav-item" id="menuItemVacancies">Вакансии</div>
+                  <div class="menu-nav-item" id="menuItemCategories">Категории</div>
+                  <div class="menu-nav-item" id="menuItemFavorites">Избранное</div>
+                  <div class="menu-nav-item" id="menuItemReplies">Мои отклики</div>
+                </nav>
+
+                <div class="menu-logout-btn" id="menuLogoutBtn">Выйти из аккаунта</div>
+              </section>
+
+              <!-- 3. HOME FEED (hunt ani3 & ani6) -->
+              <section class="screen screen-home" id="screenHome">
+                <div class="home-header-profile" id="homeProfileBtn">
+                  <div class="home-profile-bg"></div>
+                  <img class="home-profile-avatar" src="assets/avatar.webp" alt="Александр" width="69" height="69" />
+                  <div class="home-profile-text">
+                    <span class="greeting-sub">Салют</span>
+                    <span class="greeting-name">Александр</span>
+                  </div>
+                </div>
+
+                <div class="home-filter-btn" id="homeFilterBtn">
+                  <img class="filter-line" src="assets/filter-icon-top.svg" alt="" width="13" height="6" />
+                  <img class="filter-line bottom" src="assets/filter-icon-bottom.svg" alt="" width="13" height="6" />
+                </div>
+
+                <h1 class="home-title" id="homeTitle">Подобрано<br />для вас</h1>
+
+                <div class="home-search-btn" id="homeSearchBtn">
+                  <img src="assets/search-white.svg" alt="Поиск" width="14" height="15" />
+                </div>
+
+                <div class="home-chips" id="homeChips">
+                  <div class="chip">
+                    <span>Удаленка</span>
+                    <img src="assets/chip-close.svg" alt="" width="14" height="14" />
+                  </div>
+                  <div class="chip">
+                    <span>Полный день</span>
+                    <img src="assets/chip-close.svg" alt="" width="14" height="14" />
+                  </div>
+                </div>
+
+                <div class="section-header vacancies-hdr">
+                  <span class="section-title">Новые вакансии</span>
+                  <span class="section-more">Смотреть</span>
+                </div>
+
+                <div class="vacancies-viewport">
+                  <div class="vacancies-track" id="vacanciesTrack">
+                    <!-- Yandex Card -->
+                    <div class="vacancy-card light" id="vcYandex">
+                      <div class="vc-top">
+                        <div class="vc-row">
+                          <div class="vc-logo-circle">
+                            <img src="assets/yandex-logo.svg" alt="Яндекс" width="25" height="26" />
+                          </div>
+                          <div class="vc-salary"><span class="muted">от</span> 180к ₽</div>
+                        </div>
+                        <div class="vc-company">Яндекс</div>
+                      </div>
+                      <div class="vc-bottom">
+                        <div class="vc-role">СЕО<br />специалист</div>
+                        <div class="vc-applied">80 откликов</div>
+                      </div>
+                    </div>
+
+                    <!-- T-Bank Card -->
+                    <div class="vacancy-card dark" id="vcTbank">
+                      <div class="vc-top">
+                        <div class="vc-row">
+                          <div class="vc-logo-circle yellow">
+                            <img src="assets/tbank-t-mark.svg" alt="Т-Банк" width="22" height="22" />
+                          </div>
+                          <div class="vc-salary"><span class="muted">от</span> 250к ₽</div>
+                        </div>
+                        <div class="vc-company">Т-Банк</div>
+                      </div>
+                      <div class="vc-bottom">
+                        <div class="vc-role">Менеджер</div>
+                        <div class="vc-applied">60 откликов</div>
+                      </div>
+                    </div>
+
+                    <!-- Google Card (peeking on right) -->
+                    <div class="vacancy-card light" id="vcGoogle">
+                      <div class="vc-top">
+                        <div class="vc-row">
+                          <div class="vc-logo-circle">
+                            <span style="font-weight:700;font-size:18px;color:#4285F4;">G</span>
+                          </div>
+                          <div class="vc-salary">₽120<span class="muted">/h</span></div>
+                        </div>
+                        <div class="vc-company">Google</div>
+                      </div>
+                      <div class="vc-bottom">
+                        <div class="vc-role">Led UX Design</div>
+                        <div class="vc-applied">70 Applied</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="section-header recs-hdr">
+                  <span class="section-title">Рекомендации</span>
+                  <span class="section-more">Смотреть</span>
+                </div>
+
+                <div class="recs-viewport">
+                  <div class="recs-track" id="recsTrack">
+                    <div class="rec-card">
+                      <div class="rec-icons">
+                        <div class="rec-badge blue">
+                          <img src="assets/cat-megaphone.svg" alt="" width="18" height="18" />
+                        </div>
+                        <div class="rec-arrow-btn">
+                          <img src="assets/arrow-ne.svg" alt="" width="9" height="9" />
+                        </div>
+                      </div>
+                      <div class="rec-cat">Маркетинг</div>
+                      <div class="rec-count">1.5к Вакансий</div>
+                    </div>
+
+                    <div class="rec-card">
+                      <div class="rec-icons">
+                        <div class="rec-badge green">
+                          <img src="assets/cat-trend.svg" alt="" width="18" height="12" />
+                        </div>
+                        <div class="rec-arrow-btn">
+                          <img src="assets/arrow-ne.svg" alt="" width="9" height="9" />
+                        </div>
+                      </div>
+                      <div class="rec-cat">Аналитика данных</div>
+                      <div class="rec-count">6.3к Вакансий</div>
+                    </div>
+
+                    <div class="rec-card">
+                      <div class="rec-icons">
+                        <div class="rec-badge red">
+                          <span style="color:#fff;font-size:12px;font-weight:700;">&lt;/&gt;</span>
+                        </div>
+                        <div class="rec-arrow-btn">
+                          <img src="assets/arrow-ne.svg" alt="" width="9" height="9" />
+                        </div>
+                      </div>
+                      <div class="rec-cat">Разработка</div>
+                      <div class="rec-count">1.8k Вакансий</div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- SHEET BACKDROP -->
+              <div class="sheet-backdrop" id="sheetBackdrop"></div>
+
+              <!-- 4. SEARCH SHEET (hunt ani4) -->
+              <section class="bottom-sheet" id="sheetSearch">
+                <img class="sheet-svg-bg" src="assets/sheet-bg.svg" alt="" width="353" height="751" />
+                <div class="sheet-notch-close" id="searchCloseBtn">
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                    <path d="M1 1L9 9M9 1L1 9" stroke="#131313" stroke-width="1.35" stroke-linecap="round" />
+                  </svg>
+                </div>
+
+                <h2 class="sheet-title">Поиск</h2>
+
+                <div class="search-input-box">
+                  <img src="assets/search-gray.svg" alt="" width="14" height="15" />
+                  <span class="search-input-placeholder">Профессия, компания или навыки</span>
+                  <img src="assets/input-clear.svg" alt="" width="14" height="14" />
+                </div>
+
+                <div class="search-section-hdr recent">
+                  <span class="section-title">Вы искали</span>
+                  <span class="search-clear">Очистить</span>
+                </div>
+
+                <div class="search-list recent-list">
+                  <div class="search-row recent-row">
+                    <img src="assets/clock-icon.svg" alt="" width="12" height="12" />
+                    <span class="search-row-text">Интернет-маркетолог</span>
+                  </div>
+                  <div class="search-row recent-row">
+                    <img src="assets/clock-icon.svg" alt="" width="12" height="12" />
+                    <span class="search-row-text">Проджект-менеджер</span>
+                  </div>
+                  <div class="search-row recent-row">
+                    <img src="assets/clock-icon.svg" alt="" width="12" height="12" />
+                    <span class="search-row-text">Трафик</span>
+                  </div>
+                </div>
+
+                <div class="search-divider"></div>
+
+                <div class="search-section-hdr popular">
+                  <span class="section-title">Популярные запросы</span>
+                </div>
+
+                <div class="search-list popular-list">
+                  <div class="search-row popular-row">
+                    <img src="assets/search-gray.svg" alt="" width="12" height="12" />
+                    <span class="search-row-text">Управление продуктом</span>
+                    <img src="assets/arrow-ne.svg" alt="" width="6" height="6" />
+                  </div>
+                  <div class="search-row popular-row">
+                    <img src="assets/search-gray.svg" alt="" width="12" height="12" />
+                    <span class="search-row-text">Контекстная реклама</span>
+                    <img src="assets/arrow-ne.svg" alt="" width="6" height="6" />
+                  </div>
+                  <div class="search-row popular-row">
+                    <img src="assets/search-gray.svg" alt="" width="12" height="12" />
+                    <span class="search-row-text">Веб-аналитика</span>
+                    <img src="assets/arrow-ne.svg" alt="" width="6" height="6" />
+                  </div>
+                </div>
+              </section>
+
+              <!-- 5. FILTER SHEET (hunt ani5) -->
+              <section class="bottom-sheet" id="sheetFilter">
+                <img class="sheet-svg-bg" src="assets/sheet-bg.svg" alt="" width="353" height="751" />
+                <div class="sheet-notch-close" id="filterCloseBtn">
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                    <path d="M1 1L9 9M9 1L1 9" stroke="#131313" stroke-width="1.35" stroke-linecap="round" />
+                  </svg>
+                </div>
+
+                <h2 class="sheet-title">Фильтры</h2>
+
+                <div class="filter-label" style="top: 132px;">Специализация</div>
+                <div class="filter-select-row spec">
+                  <span>Выбрать</span>
+                  <img src="assets/chevron-down.svg" alt="" width="9" height="5" />
+                </div>
+
+                <div class="filter-label" style="top: 230px;">Зарплата</div>
+                <div class="salary-widget" id="salaryWidget">
+                  <div class="histogram" id="histogram"></div>
+                  <div class="slider-track-bg"></div>
+                  <div class="slider-track-active" id="sliderTrackActive"></div>
+                  <div class="slider-thumb left" id="sliderThumbLeft">
+                    <img src="assets/slider-arrows-left.svg" alt="" width="10" height="8" />
+                  </div>
+                  <div class="slider-thumb right" id="sliderThumbRight">
+                    <img src="assets/slider-arrows-left.svg" alt="" width="10" height="8" />
+                  </div>
+                  <div class="slider-values">
+                    <div class="salary-pill" id="salaryMinVal">80 000 ₽</div>
+                    <div class="salary-pill" id="salaryMaxVal">350 000 ₽</div>
+                  </div>
+                </div>
+
+                <div class="filter-label" style="top: 407px;">Формат работы</div>
+                <div class="filter-format-chips">
+                  <div class="chip">
+                    <span>Удаленка</span>
+                    <img src="assets/chip-plus.svg" alt="" width="14" height="14" />
+                  </div>
+                  <div class="chip">
+                    <span>Гибрид</span>
+                    <img src="assets/chip-plus.svg" alt="" width="14" height="14" />
+                  </div>
+                  <div class="chip">
+                    <span>Офис</span>
+                    <img src="assets/chip-plus.svg" alt="" width="14" height="14" />
+                  </div>
+                </div>
+
+                <div class="filter-label" style="top: 512px;">Город</div>
+                <div class="filter-select-row city">
+                  <span>Москва, Россия</span>
+                  <img src="assets/location-target.svg" alt="" width="17" height="17" />
+                </div>
+
+                <div class="filter-apply-btn">Применить</div>
+              </section>
+
+              <!-- 6. FAVORITES SCREEN (hunt ani8) -->
+              <section class="screen screen-favorites" id="screenFavorites">
+                <div class="fav-back-btn">
+                  <img src="assets/back-arrow.svg" alt="Назад" width="18" height="7" />
+                </div>
+
+                <h1 class="fav-title">Избранное</h1>
+
+                <div class="fav-search-btn">
+                  <img src="assets/search-dark.svg" alt="Поиск" width="14" height="15" />
+                </div>
+
+                <div class="fav-list" id="favList">
+                  <!-- Card 1: Alfa-Bank - Программист -->
+                  <div class="fav-card" id="favCardAlfa">
+                    <div class="fav-card-top">
+                      <div class="fav-logo-circle" id="favAlfaLogo">
+                        <img src="assets/alfa-logo.svg" alt="Альфа-Банк" width="18" height="26" />
+                      </div>
+                      <span class="fav-company">Альфа-Банк</span>
+                      <div class="fav-bookmark">
+                        <img src="assets/bookmark-btn.svg" alt="" width="45" height="45" />
+                      </div>
+                    </div>
+                    <div class="fav-card-mid">
+                      <span class="fav-role">Программист</span>
+                      <span class="fav-salary"><span class="muted">от</span> 250к ₽</span>
+                    </div>
+                    <div class="fav-card-date">
+                      <img src="assets/calendar-icon.svg" alt="" width="13" height="13" />
+                      <span>2 дня назад</span>
+                    </div>
+                  </div>
+
+                  <!-- Card 2: Avito - Контент-менеджер -->
+                  <div class="fav-card">
+                    <div class="fav-card-top">
+                      <div class="fav-logo-circle">
+                        <img src="assets/avito-logo.svg" alt="Авито" width="27" height="26" />
+                      </div>
+                      <span class="fav-company">Авито</span>
+                      <div class="fav-bookmark">
+                        <img src="assets/bookmark-btn.svg" alt="" width="45" height="45" />
+                      </div>
+                    </div>
+                    <div class="fav-card-mid">
+                      <span class="fav-role">Контент-менеджер</span>
+                      <span class="fav-salary"><span class="muted">от</span> 160к ₽</span>
+                    </div>
+                    <div class="fav-card-date">
+                      <img src="assets/calendar-icon.svg" alt="" width="13" height="13" />
+                      <span>15 дней назад</span>
+                    </div>
+                  </div>
+
+                  <!-- Card 3: Ozon - Таргетолог -->
+                  <div class="fav-card">
+                    <div class="fav-card-top">
+                      <div class="fav-logo-circle" style="background: linear-gradient(135deg, #005bff 0%, #f91155 100%);">
+                        <span style="color:#fff;font-weight:700;font-size:8px;letter-spacing:-0.02em;">OZON</span>
+                      </div>
+                      <span class="fav-company">Ozon</span>
+                      <div class="fav-bookmark">
+                        <img src="assets/bookmark-btn.svg" alt="" width="45" height="45" />
+                      </div>
+                    </div>
+                    <div class="fav-card-mid">
+                      <span class="fav-role">Таргетолог</span>
+                      <span class="fav-salary"><span class="muted">от</span> 95к ₽</span>
+                    </div>
+                    <div class="fav-card-date">
+                      <img src="assets/calendar-icon.svg" alt="" width="13" height="13" />
+                      <span>75 дней назад</span>
+                    </div>
+                  </div>
+
+                  <!-- Card 4: T-Bank (peeking at bottom) -->
+                  <div class="fav-card">
+                    <div class="fav-card-top">
+                      <div class="fav-logo-circle" style="background:#ffdd2d;">
+                        <img src="assets/tbank-fav-logo.svg" alt="Т-Банк" width="22" height="22" />
+                      </div>
+                      <span class="fav-company">Т-Банк</span>
+                      <div class="fav-bookmark">
+                        <img src="assets/bookmark-btn.svg" alt="" width="45" height="45" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 7. VACANCY DETAIL SCREEN (hunt ani9) -->
+              <section class="screen screen-detail" id="screenDetail">
+                <div class="detail-sheet" id="detailSheet">
+                  <img class="sheet-svg-bg" src="assets/sheet-bg.svg" alt="" width="353" height="751" />
+                  <div class="sheet-notch-close" id="detailCloseBtn">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                      <path d="M1 1L9 9M9 1L1 9" stroke="#131313" stroke-width="1.35" stroke-linecap="round" />
+                    </svg>
+                  </div>
+
+                  <div class="detail-content">
+                    <div class="detail-company-row" id="detailCompanyRow">
+                      <div class="detail-logo-box">
+                        <img src="assets/alfa-logo-lg.svg" alt="Альфа-Банк" width="33" height="51" />
+                      </div>
+                      <span class="detail-company-name">Альфа-Банк</span>
+                    </div>
+
+                    <h2 class="detail-title" id="detailTitle">Программист</h2>
+
+                    <div class="detail-chips" id="detailChips">
+                      <div class="chip">Офис</div>
+                      <div class="chip">150+ откликов</div>
+                    </div>
+
+                    <div class="detail-map-card" id="detailMap">
+                      <img class="detail-map-img" src="assets/map-bg.webp" alt="Карта офиса" />
+                      <img class="detail-map-pin" src="assets/map-pin.svg" alt="" width="17" height="22" />
+                    </div>
+
+                    <div class="detail-salary-row" id="detailSalaryRow">
+                      <div class="detail-salary">от 250 000 ₽</div>
+                      <div class="detail-date">
+                        <img src="assets/calendar-icon.svg" alt="" width="13" height="13" />
+                        <span>5 дней назад</span>
+                      </div>
+                    </div>
+
+                    <div class="detail-desc-block" id="detailDesc">
+                      <h3 class="detail-h3">Описание вакансии</h3>
+                      <ul class="detail-bullets">
+                        <li>Ищем опытного разработчика для поддержки и развития крупных веб-сервисов компании.</li>
+                        <li>Вам предстоит проектировать интерфейсы, писать чистый и поддерживаемый код, оптимизировать скорость загрузки страниц и работать в тесной связке с командой дизайна.</li>
+                      </ul>
+                    </div>
+
+                    <div class="detail-desc-block" id="detailReq" style="margin-top: 18px;">
+                      <h3 class="detail-h3">Основные требования</h3>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="detail-bottom-bar" id="detailBottomBar">
+                  <div class="detail-cta-primary">Откликнуться</div>
+                  <div class="detail-cta-secondary">В избранное</div>
+                </div>
+              </section>
+
+              <!-- VISUAL TOUCH FINGER INDICATOR -->
+              <div class="touch-finger" id="touchFinger" aria-hidden="true">
+                <div class="touch-ripple" id="touchRipple"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    (() => {
+      const STAGE_W = 581;
+      const STAGE_H = 908;
+
+      const stageScaler = document.getElementById("stageScaler");
+      const cameraRig = document.getElementById("cameraRig");
+      const touchFinger = document.getElementById("touchFinger");
+      const touchRipple = document.getElementById("touchRipple");
+
+      // Screens
+      const screenSplash = document.getElementById("screenSplash");
+      const splashLogoWrap = document.getElementById("splashLogoWrap");
+      const splashMark = document.getElementById("splashMark");
+      const splashWordmark = document.getElementById("splashWordmark");
+
+      const screenMenu = document.getElementById("screenMenu");
+      const menuRedArc = document.getElementById("menuRedArc");
+      const menuCloseBtn = document.getElementById("menuCloseBtn");
+      const menuProfilePill = document.getElementById("menuProfilePill");
+      const menuNavItems = Array.from(document.querySelectorAll(".menu-nav-item"));
+      const menuItemVacancies = document.getElementById("menuItemVacancies");
+      const menuItemFavorites = document.getElementById("menuItemFavorites");
+      const menuLogoutBtn = document.getElementById("menuLogoutBtn");
+
+      const screenHome = document.getElementById("screenHome");
+      const homeProfileBtn = document.getElementById("homeProfileBtn");
+      const homeFilterBtn = document.getElementById("homeFilterBtn");
+      const homeSearchBtn = document.getElementById("homeSearchBtn");
+      const vacanciesTrack = document.getElementById("vacanciesTrack");
+      const vacancyCards = Array.from(document.querySelectorAll(".vacancy-card"));
+      const recsTrack = document.getElementById("recsTrack");
+
+      const sheetBackdrop = document.getElementById("sheetBackdrop");
+      const sheetSearch = document.getElementById("sheetSearch");
+      const searchCloseBtn = document.getElementById("searchCloseBtn");
+      const recentRows = Array.from(document.querySelectorAll(".recent-row"));
+      const popularRows = Array.from(document.querySelectorAll(".popular-row"));
+
+      const sheetFilter = document.getElementById("sheetFilter");
+      const filterCloseBtn = document.getElementById("filterCloseBtn");
+      const histogramEl = document.getElementById("histogram");
+      const sliderThumbLeft = document.getElementById("sliderThumbLeft");
+      const sliderTrackActive = document.getElementById("sliderTrackActive");
+      const salaryMinVal = document.getElementById("salaryMinVal");
+
+      const screenFavorites = document.getElementById("screenFavorites");
+      const favCards = Array.from(document.querySelectorAll(".fav-card"));
+      const favAlfaLogo = document.getElementById("favAlfaLogo");
+
+      const screenDetail = document.getElementById("screenDetail");
+      const detailSheet = document.getElementById("detailSheet");
+      const detailCompanyRow = document.getElementById("detailCompanyRow");
+      const detailTitle = document.getElementById("detailTitle");
+      const detailChips = document.getElementById("detailChips");
+      const detailMap = document.getElementById("detailMap");
+      const detailSalaryRow = document.getElementById("detailSalaryRow");
+      const detailDesc = document.getElementById("detailDesc");
+      const detailReq = document.getElementById("detailReq");
+      const detailBottomBar = document.getElementById("detailBottomBar");
+
+      // Build 25 histogram bars matching Figma heights
+      const BAR_HEIGHTS = [
+        17.34, 21.68, 11.56, 6.5, 15.18, 31.8, 18.79, 28.91, 40.47, 25.29,
+        31.8, 14.45, 47.7, 23.13, 7.95, 13.01, 20.96, 28.91, 7.95, 13.73,
+        25.29, 40.47, 40.47, 40.47, 25.29
+      ];
+      const histBars = BAR_HEIGHTS.map((h, i) => {
+        const bar = document.createElement("div");
+        bar.className = "hist-bar";
+        bar.style.height = `${h}px`;
+        bar.dataset.baseHeight = h;
+        bar.dataset.index = i;
+        histogramEl.appendChild(bar);
+        return bar;
+      });
+
+      function formatRub(val) {
+        return Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+      }
+
+      // Responsive Stage Scaling
+      function fitStage() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const scale = Math.min(vw / STAGE_W, vh / STAGE_H);
+        stageScaler.style.transform = `scale(${scale})`;
+      }
+      fitStage();
+      window.addEventListener("resize", fitStage);
+
+      // Helper: Touch Tap Choreography
+      function addTap(tl, pos, x, y, targetEl, opts = {}) {
+        const moveDur = opts.moveDur ?? 0.45;
+        const pressScale = opts.pressScale ?? 0.94;
+        tl.to(touchFinger, {
+          x,
+          y,
+          opacity: 1,
+          duration: moveDur,
+          ease: "power2.inOut"
+        }, pos);
+
+        const tapAt = pos + moveDur;
+        tl.to(touchFinger, {
+          scale: 0.74,
+          duration: 0.12,
+          ease: "power2.in"
+        }, tapAt);
+
+        tl.fromTo(touchRipple,
+          { scale: 0.55, opacity: 0.85 },
+          { scale: 1.75, opacity: 0, duration: 0.36, ease: "power2.out" },
+          tapAt + 0.04
+        );
+
+        if (targetEl) {
+          tl.to(targetEl, {
+            scale: pressScale,
+            duration: 0.12,
+            ease: "power2.in",
+            yoyo: true,
+            repeat: 1
+          }, tapAt);
+        }
+
+        tl.to(touchFinger, {
+          scale: 1,
+          duration: 0.16,
+          ease: "back.out(2)"
+        }, tapAt + 0.13);
+
+        if (opts.hideAfter !== false) {
+          tl.to(touchFinger, {
+            opacity: 0,
+            duration: 0.22,
+            ease: "power1.out"
+          }, tapAt + 0.32);
+        }
+        return tapAt + 0.15;
+      }
+
+      // Reset all states cleanly for loop start
+      function resetAllStates() {
+        gsap.set(cameraRig, { scale: 1, x: 0, y: 0, transformOrigin: "center center" });
+        gsap.set(touchFinger, { opacity: 0, scale: 1, x: 176, y: 400 });
+
+        gsap.set(screenSplash, { autoAlpha: 1 });
+        gsap.set(splashLogoWrap, { opacity: 1, scale: 1 });
+        gsap.set(splashMark, { opacity: 0, scale: 0.65, y: 12 });
+        gsap.set(splashWordmark, { opacity: 0, y: 14 });
+
+        gsap.set(screenMenu, { autoAlpha: 0 });
+        gsap.set(menuRedArc, { x: -90, opacity: 0, scale: 0.85 });
+        gsap.set(menuProfilePill, { y: 18, opacity: 0 });
+        gsap.set(menuCloseBtn, { scale: 0.7, opacity: 0 });
+        gsap.set(menuNavItems, { y: 24, opacity: 0, scale: 1 });
+        gsap.set(menuLogoutBtn, { y: 20, opacity: 0 });
+
+        gsap.set(screenHome, { autoAlpha: 0, scale: 1 });
+        gsap.set(vacanciesTrack, { x: 0 });
+        gsap.set(vacancyCards, { rotationY: 0 });
+        gsap.set(recsTrack, { x: 0 });
+
+        gsap.set(sheetBackdrop, { opacity: 0 });
+        gsap.set(sheetSearch, { y: 760, autoAlpha: 0 });
+        gsap.set(recentRows, { x: -12, opacity: 0 });
+        gsap.set(popularRows, { x: -12, opacity: 0 });
+        searchCloseBtn.classList.remove("is-pressed");
+
+        gsap.set(sheetFilter, { y: 760, autoAlpha: 0 });
+        filterCloseBtn.classList.remove("is-pressed");
+        gsap.set(sliderThumbLeft, { x: 0 });
+        gsap.set(sliderTrackActive, { left: 68, width: 178 });
+        salaryMinVal.textContent = "80 000 ₽";
+        histBars.forEach((b) => {
+          b.style.backgroundColor = "#ebebeb";
+          b.style.transform = "scaleY(1)";
+        });
+
+        gsap.set(screenFavorites, { autoAlpha: 0 });
+        gsap.set(favCards, { y: 32, opacity: 0, scale: 0.97 });
+
+        gsap.set(screenDetail, { autoAlpha: 0 });
+        gsap.set(detailSheet, { y: 740 });
+        gsap.set(detailBottomBar, { y: 100 });
+        gsap.set([detailCompanyRow, detailTitle, detailChips, detailMap, detailSalaryRow, detailDesc, detailReq], {
+          y: 26,
+          opacity: 0
+        });
+      }
+
+      // Build Master Timeline
+      const master = gsap.timeline({
+        repeat: -1,
+        repeatDelay: 0.25,
+        onRepeat: resetAllStates
+      });
+
+      resetAllStates();
+
+      // ============================================================
+      // 1. SPLASH (hunt ani1)
+      // ============================================================
+      let t = 0;
+      master.to(splashMark, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "back.out(1.7)" }, t + 0.15);
+      master.to(splashWordmark, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, t + 0.32);
+
+      // Hold & fade out splash
+      master.to(splashLogoWrap, { opacity: 0, scale: 0.92, duration: 0.45, ease: "power2.in" }, t + 1.45);
+      master.set(screenSplash, { autoAlpha: 0 }, t + 1.92);
+
+      // ============================================================
+      // 2. MENU (hunt ani2)
+      // ============================================================
+      t = 1.85;
+      master.set(screenMenu, { autoAlpha: 1 }, t);
+      master.to(menuCloseBtn, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, t + 0.08);
+      master.to(menuProfilePill, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, t + 0.12);
+      master.to(menuRedArc, { x: 0, opacity: 1, scale: 1, duration: 0.65, ease: "power3.out" }, t + 0.15);
+      master.to(menuNavItems, {
+        y: 0,
+        opacity: 1,
+        duration: 0.48,
+        stagger: 0.08,
+        ease: "power3.out"
+      }, t + 0.28);
+      master.to(menuLogoutBtn, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, t + 0.62);
+
+      // ============================================================
+      // 3. TAP "ВАКАНСИИ" -> HOME FEED (hunt ani3) + CARD SWIPES
+      // ============================================================
+      t = 3.05;
+      const tapVacAt = addTap(master, t, 176, 323, menuItemVacancies, { moveDur: 0.45, pressScale: 0.92 });
+
+      // Menu out, Home in
+      master.to(menuRedArc, { x: -110, opacity: 0, duration: 0.4, ease: "power2.in" }, tapVacAt + 0.05);
+      master.to(screenMenu, { autoAlpha: 0, duration: 0.35, ease: "power2.inOut" }, tapVacAt + 0.1);
+      master.fromTo(screenHome,
+        { autoAlpha: 0, y: 24 },
+        { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" },
+        tapVacAt + 0.12
+      );
+
+      // Micro-interaction 1: Smooth synchronous drag "Новые вакансии" left & back (power2.inOut, no bounce/tilt)
+      let swipeT = tapVacAt + 0.75;
+      master.to(touchFinger, { x: 225, y: 455, opacity: 1, duration: 0.4, ease: "power2.inOut" }, swipeT);
+      master.to(touchFinger, { scale: 0.82, duration: 0.14, ease: "power2.out" }, swipeT + 0.4);
+      master.to(touchFinger, { x: 129, duration: 0.7, ease: "power2.inOut" }, swipeT + 0.54);
+      master.to(vacanciesTrack, { x: -96, duration: 0.7, ease: "power2.inOut" }, swipeT + 0.54);
+
+      master.to(touchFinger, { x: 225, duration: 0.7, ease: "power2.inOut" }, swipeT + 1.28);
+      master.to(vacanciesTrack, { x: 0, duration: 0.7, ease: "power2.inOut" }, swipeT + 1.28);
+      master.to(touchFinger, { scale: 1, opacity: 0, duration: 0.25, ease: "power1.out" }, swipeT + 2.0);
+
+      // Micro-interaction 2: Smooth synchronous drag "Рекомендации" left & back (power2.inOut, no bounce)
+      let recT = swipeT + 2.15;
+      master.to(touchFinger, { x: 230, y: 675, opacity: 1, duration: 0.38, ease: "power2.inOut" }, recT);
+      master.to(touchFinger, { scale: 0.82, duration: 0.12, ease: "power2.out" }, recT + 0.38);
+      master.to(touchFinger, { x: 166, duration: 0.58, ease: "power2.inOut" }, recT + 0.5);
+      master.to(recsTrack, { x: -64, duration: 0.58, ease: "power2.inOut" }, recT + 0.5);
+
+      master.to(touchFinger, { x: 230, duration: 0.58, ease: "power2.inOut" }, recT + 1.12);
+      master.to(recsTrack, { x: 0, duration: 0.58, ease: "power2.inOut" }, recT + 1.12);
+      master.to(touchFinger, { scale: 1, opacity: 0, duration: 0.25, ease: "power1.out" }, recT + 1.72);
+
+      // ============================================================
+      // 4. SEARCH WITH CAMERA ZOOM (hunt ani4)
+      // ============================================================
+      t = recT + 2.05;
+
+      // Camera zooms in while keeping phone horizontally centered
+      master.to(cameraRig, {
+        scale: 1.24,
+        x: 0,
+        y: 120,
+        duration: 0.55,
+        ease: "power2.inOut"
+      }, t);
+
+      const tapSearchAt = addTap(master, t + 0.1, 291, 191, homeSearchBtn, { moveDur: 0.42, pressScale: 0.9 });
+
+      // Camera zooms back out as Search sheet slides up
+      master.to(cameraRig, {
+        scale: 1,
+        x: 0,
+        y: 0,
+        duration: 0.55,
+        ease: "power2.inOut"
+      }, tapSearchAt + 0.08);
+
+      master.to(sheetBackdrop, { opacity: 1, duration: 0.4 }, tapSearchAt + 0.05);
+      master.set(sheetSearch, { autoAlpha: 1 }, tapSearchAt + 0.05);
+      master.to(sheetSearch, { y: 0, duration: 0.58, ease: "power3.out" }, tapSearchAt + 0.05);
+      master.to(recentRows, { x: 0, opacity: 1, duration: 0.35, stagger: 0.07, ease: "power2.out" }, tapSearchAt + 0.32);
+      master.to(popularRows, { x: 0, opacity: 1, duration: 0.35, stagger: 0.07, ease: "power2.out" }, tapSearchAt + 0.45);
+
+      // Tap close X on Search sheet (turns black on press)
+      const searchCloseT = tapSearchAt + 1.45;
+      const searchClosedAt = addTap(master, searchCloseT, 171, 71, searchCloseBtn, { moveDur: 0.42, pressScale: 0.88 });
+      master.call(() => searchCloseBtn.classList.add("is-pressed"), null, searchCloseT + 0.42);
+      master.to(sheetSearch, { y: 760, duration: 0.5, ease: "power3.in" }, searchClosedAt + 0.05);
+      master.to(sheetBackdrop, { opacity: 0, duration: 0.4 }, searchClosedAt + 0.1);
+      master.set(sheetSearch, { autoAlpha: 0 }, searchClosedAt + 0.58);
+
+      // ============================================================
+      // 5. FILTERS (hunt ani5 -> ani6)
+      // ============================================================
+      t = searchClosedAt + 0.65;
+      const tapFilterAt = addTap(master, t, 291, 90, homeFilterBtn, { moveDur: 0.42, pressScale: 0.9 });
+
+      master.to(sheetBackdrop, { opacity: 1, duration: 0.4 }, tapFilterAt + 0.05);
+      master.set(sheetFilter, { autoAlpha: 1 }, tapFilterAt + 0.05);
+      master.to(sheetFilter, { y: 0, duration: 0.58, ease: "power3.out" }, tapFilterAt + 0.05);
+
+      // Salary slider drag + histogram bars live response (6 000 ₽ .. 100 000 ₽)
+      const sliderStartT = tapFilterAt + 0.72;
+      const sliderState = { x: 0, val: 80000 };
+
+      function syncSalaryUI(phase) {
+        const clampedVal = Math.max(6000, Math.min(100000, sliderState.val));
+        const clampedX = Math.max(-54, Math.min(16, sliderState.x));
+        gsap.set(sliderThumbLeft, { x: clampedX });
+        const leftEdge = 68 + clampedX;
+        const width = Math.max(20, 246 - leftEdge);
+        sliderTrackActive.style.left = `${leftEdge}px`;
+        sliderTrackActive.style.width = `${width}px`;
+        salaryMinVal.textContent = formatRub(clampedVal);
+
+        // Active bar threshold mapped across 25 bars
+        const norm = (clampedVal - 6000) / (100000 - 6000);
+        const activeStartIdx = Math.round(norm * 6);
+        histBars.forEach((bar, idx) => {
+          const isActive = idx >= activeStartIdx && idx <= 21;
+          bar.style.backgroundColor = isActive ? (idx === activeStartIdx ? "#e5251b" : "#131313") : "#ebebeb";
+          const wave = 1 + Math.sin(phase * 10 + idx * 0.75) * 0.28;
+          bar.style.transform = `scaleY(${isActive ? wave.toFixed(3) : 1})`;
+        });
+      }
+
+      master.to(touchFinger, { x: 87, y: 364, opacity: 1, duration: 0.4, ease: "power2.inOut" }, sliderStartT);
+      master.to(touchFinger, { scale: 0.76, duration: 0.1 }, sliderStartT + 0.4);
+
+      // Drag left to min (6 000 ₽), jitter up toward 100 000 ₽, settle at far left (6 000 ₽)
+      master.to(sliderState, {
+        x: -54,
+        val: 6000,
+        duration: 0.75,
+        ease: "power2.inOut",
+        onUpdate: () => syncSalaryUI(master.time())
+      }, sliderStartT + 0.48);
+      master.to(touchFinger, { x: 33, duration: 0.75, ease: "power2.inOut" }, sliderStartT + 0.48);
+
+      // Smoothly move up to 100 000 ₽
+      master.to(sliderState, {
+        x: 16,
+        val: 100000,
+        duration: 0.55,
+        ease: "power2.inOut",
+        onUpdate: () => syncSalaryUI(master.time())
+      }, sliderStartT + 1.28);
+      master.to(touchFinger, { x: 103, duration: 0.55, ease: "power2.inOut" }, sliderStartT + 1.28);
+
+      // Settle smoothly to far-left minimum (6 000 ₽) without overshoot
+      master.to(sliderState, {
+        x: -54,
+        val: 6000,
+        duration: 0.65,
+        ease: "power3.out",
+        onUpdate: () => syncSalaryUI(master.time())
+      }, sliderStartT + 1.88);
+      master.to(touchFinger, { x: 33, duration: 0.65, ease: "power3.out" }, sliderStartT + 1.88);
+      master.to(touchFinger, { scale: 1, opacity: 0, duration: 0.22 }, sliderStartT + 2.55);
+
+      // Tap close X on Filter sheet (turns black on press -> returns to ani6)
+      const filterCloseT = sliderStartT + 2.75;
+      const filterClosedAt = addTap(master, filterCloseT, 171, 71, filterCloseBtn, { moveDur: 0.42, pressScale: 0.88 });
+      master.call(() => filterCloseBtn.classList.add("is-pressed"), null, filterCloseT + 0.42);
+      master.to(sheetFilter, { y: 760, duration: 0.5, ease: "power3.in" }, filterClosedAt + 0.05);
+      master.to(sheetBackdrop, { opacity: 0, duration: 0.4 }, filterClosedAt + 0.1);
+      master.set(sheetFilter, { autoAlpha: 0 }, filterClosedAt + 0.58);
+
+      // ============================================================
+      // 6. PROFILE -> MENU (hunt ani7)
+      // ============================================================
+      t = filterClosedAt + 0.72;
+      const tapProfAt = addTap(master, t, 85, 90, homeProfileBtn, { moveDur: 0.42, pressScale: 0.94 });
+
+      master.to(screenHome, { autoAlpha: 0, duration: 0.35, ease: "power2.inOut" }, tapProfAt + 0.06);
+
+      // Re-animate Menu (hunt ani7)
+      master.set(menuRedArc, { x: -90, opacity: 0, scale: 0.85 }, tapProfAt);
+      master.set(menuProfilePill, { y: 18, opacity: 0 }, tapProfAt);
+      master.set(menuCloseBtn, { scale: 0.7, opacity: 0 }, tapProfAt);
+      master.set(menuNavItems, { y: 24, opacity: 0, scale: 1 }, tapProfAt);
+      master.set(menuLogoutBtn, { y: 20, opacity: 0 }, tapProfAt);
+
+      master.set(screenMenu, { autoAlpha: 1 }, tapProfAt + 0.08);
+      master.to(menuCloseBtn, { scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.6)" }, tapProfAt + 0.12);
+      master.to(menuProfilePill, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, tapProfAt + 0.14);
+      master.to(menuRedArc, { x: 0, opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, tapProfAt + 0.18);
+      master.to(menuNavItems, {
+        y: 0,
+        opacity: 1,
+        duration: 0.45,
+        stagger: 0.075,
+        ease: "power3.out"
+      }, tapProfAt + 0.28);
+      master.to(menuLogoutBtn, { y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }, tapProfAt + 0.58);
+
+      // ============================================================
+      // 7. FAVORITES (hunt ani8) -> DETAIL (hunt ani9) -> LOOP
+      // ============================================================
+      t = tapProfAt + 1.25;
+      const tapFavAt = addTap(master, t, 176, 448, menuItemFavorites, { moveDur: 0.45, pressScale: 0.92 });
+
+      master.to(menuRedArc, { x: -110, opacity: 0, duration: 0.38, ease: "power2.in" }, tapFavAt + 0.04);
+      master.to(screenMenu, { autoAlpha: 0, duration: 0.35 }, tapFavAt + 0.08);
+      master.set(screenFavorites, { autoAlpha: 1 }, tapFavAt + 0.1);
+      master.to(favCards, {
+        y: 0,
+        opacity: 1,
+        scale: 1,
+        duration: 0.52,
+        stagger: 0.11,
+        ease: "power3.out"
+      }, tapFavAt + 0.18);
+
+      // Tap Alfa-Bank ("Программист") icon/card
+      const tapAlfaT = tapFavAt + 1.05;
+      const tapAlfaAt = addTap(master, tapAlfaT, 52, 282, favAlfaLogo, { moveDur: 0.45, pressScale: 0.88 });
+
+      // Open Vacancy Detail (hunt ani9)
+      master.set(screenDetail, { autoAlpha: 1 }, tapAlfaAt + 0.06);
+      master.to(detailSheet, { y: 0, duration: 0.58, ease: "power3.out" }, tapAlfaAt + 0.06);
+      master.to(detailBottomBar, { y: 0, duration: 0.45, ease: "power3.out" }, tapAlfaAt + 0.2);
+
+      // Smooth upward reveal of "Программист" and detail content
+      master.to([detailCompanyRow, detailTitle, detailChips, detailMap, detailSalaryRow, detailDesc, detailReq], {
+        y: 0,
+        opacity: 1,
+        duration: 0.48,
+        stagger: 0.06,
+        ease: "power3.out"
+      }, tapAlfaAt + 0.22);
+
+      // Hold final detail frame, then smoothly fade back to Splash (hunt ani1) for seamless loop
+      const endPauseT = tapAlfaAt + 2.15;
+      master.set(screenSplash, { autoAlpha: 1 }, endPauseT);
+      master.to(screenDetail, { autoAlpha: 0, duration: 0.55, ease: "power2.inOut" }, endPauseT);
+      master.set(screenFavorites, { autoAlpha: 0 }, endPauseT);
+    })();
+  </script>
+</body>
+</html>
+

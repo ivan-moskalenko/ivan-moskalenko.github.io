@@ -271,4 +271,24 @@
       revealItems.forEach((item) => observer.observe(item));
     }
   }
+
+  // Scale 706x706 animated logo iframes to fit their responsive .project-showcase__media container
+  const showcaseFrames = document.querySelectorAll('.project-showcase__frame');
+  if (showcaseFrames.length > 0 && 'ResizeObserver' in window) {
+    const frameObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const media = entry.target;
+        const frame = media.querySelector('.project-showcase__frame');
+        if (!frame) continue;
+        const scale = media.clientWidth / 706;
+        frame.style.transform = `scale(${scale})`;
+      }
+    });
+
+    showcaseFrames.forEach((frame) => {
+      if (frame.parentElement) {
+        frameObserver.observe(frame.parentElement);
+      }
+    });
+  }
 })();

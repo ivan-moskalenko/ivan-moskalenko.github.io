@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sneakers.love — Анимация дропа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="viewport">
+    <div class="stage-scaler" id="stageScaler">
+      <div class="stage-frame" id="stageFrame">
+        <!-- Phone Mockup (354.817 x 766.934) -->
+        <div class="phone-shell" id="phoneShell">
+          <!-- Shared Status Bar -->
+          <div class="status-bar" aria-hidden="true">
+            <div class="status-left">
+              <span class="status-time">17:19</span>
+            </div>
+            <div class="status-spacer">
+              <div class="dynamic-island"></div>
+            </div>
+            <div class="status-right">
+              <img class="status-icons" src="assets/status-bar.svg" alt="" width="69" height="11" />
+            </div>
+          </div>
+
+          <!-- Shared Logo (slides from center to left in Step 1) -->
+          <div class="brand-logo" id="brandLogo">
+            <span>sneakers</span><span class="brand-dot">.</span><span>love</span>
+          </div>
+
+          <!-- Shared Header Right Controls (appear in Step 1) -->
+          <div class="settings-btn" id="settingsBtn" aria-hidden="true">
+            <img class="settings-circle" src="assets/settings-circle.svg" alt="" width="52" height="52" />
+            <img class="settings-hex" src="assets/settings-hex.svg" alt="" width="20" height="20" />
+          </div>
+
+          <!-- Morphing Selected Avatar (Alien) -->
+          <div class="morph-avatar" id="morphAvatar" aria-hidden="true">
+            <img class="morph-avatar-bg" src="assets/avatar-alien-bg.webp" alt="" width="169" height="169" />
+            <img class="morph-avatar-icon" src="assets/avatar-alien-icon.svg" alt="" width="56" height="63" />
+          </div>
+
+          <!-- SCREEN 1: Avatar Selection -->
+          <section class="screen screen-1" id="screen1">
+            <div class="s1-title" id="s1Title">
+              <p>выбери</p>
+              <p>аватар</p>
+            </div>
+
+            <p class="s1-subtitle" id="s1Subtitle">Кто ты в сегодняшнем дропе ?</p>
+
+            <!-- Carousel -->
+            <div class="carousel-viewport" id="carouselViewport">
+              <div class="carousel-track" id="carouselTrack">
+                <!-- 0: Far Left (Spider) -->
+                <div class="avatar-item" data-index="0">
+                  <img class="avatar-bg" src="assets/avatar-spider-bg.svg" alt="" width="169" height="169" />
+                  <img class="avatar-icon icon-1" src="assets/avatar-spider-icon.svg" alt="" width="67" height="67" />
+                </div>
+                <!-- 1: Robot (Left of center) -->
+                <div class="avatar-item" data-index="1">
+                  <img class="avatar-bg" src="assets/avatar-1-bg.svg" alt="" width="169" height="169" />
+                  <img class="avatar-icon icon-0" src="assets/avatar-1-icon.svg" alt="" width="69" height="69" />
+                </div>
+                <!-- 2: Alien (Center initial) -->
+                <div class="avatar-item avatar-alien-slot" id="alienSlot" data-index="2">
+                  <img class="avatar-bg" src="assets/avatar-alien-bg.webp" alt="" width="169" height="169" />
+                  <img class="avatar-icon icon-2" src="assets/avatar-alien-icon.svg" alt="" width="56" height="63" />
+                </div>
+                <!-- 3: Cat (Right of center) -->
+                <div class="avatar-item" data-index="3">
+                  <img class="avatar-bg" src="assets/avatar-cat-bg.svg" alt="" width="169" height="169" />
+                  <img class="avatar-icon icon-3" src="assets/avatar-cat-icon.svg" alt="" width="77" height="77" />
+                </div>
+                <!-- 4: Far Right -->
+                <div class="avatar-item" data-index="4">
+                  <img class="avatar-bg" src="assets/avatar-5-bg.svg" alt="" width="169" height="169" />
+                  <img class="avatar-icon icon-4" src="assets/avatar-5-icon.svg" alt="" width="85" height="85" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Avatar Name -->
+            <div class="avatar-label-wrap" id="avatarLabelWrap">
+              <span class="avatar-label" id="avatarLabel">Пришелец</span>
+            </div>
+
+            <!-- Pagination Dots (4 circles + 1 sliding pill) -->
+            <div class="s1-dots" id="s1Dots" aria-hidden="true">
+              <span class="dot-circle" id="dotC0"></span>
+              <span class="dot-circle" id="dotC1"></span>
+              <span class="dot-circle" id="dotC2"></span>
+              <span class="dot-circle" id="dotC3"></span>
+              <span class="dot-pill" id="dotPill"></span>
+            </div>
+
+            <!-- Hint -->
+            <p class="s1-hint" id="s1Hint">Листай влево или вправо</p>
+
+            <!-- CTA Button -->
+            <button class="cta-btn" id="ctaBtn" type="button">
+              <span>Смотреть новинки</span>
+            </button>
+          </section>
+
+          <!-- SCREEN 2: Rare Drop -->
+          <section class="screen screen-2" id="screen2">
+            <!-- 3D Wave Heading -->
+            <div class="s2-heading" id="s2Heading" aria-label="ЛОВИ РЕДКИЙ ДРОП">
+              <div class="s2-line s2-line-1" data-text="ЛОВИ"></div>
+              <div class="s2-line s2-line-2" data-text="РЕДКИЙ"></div>
+              <div class="s2-line s2-line-3" data-text="ДРОП"></div>
+            </div>
+
+            <!-- Orange Drop Card -->
+            <div class="drop-card-group" id="dropCardGroup">
+              <div class="drop-card-bg" id="dropCardBg"></div>
+
+              <!-- Top Pill (+43, +29) -->
+              <div class="stats-pill" id="statsPill">
+                <div class="stat-item">
+                  <img class="stat-heart" src="assets/heart-icon.svg" alt="" width="17" height="15" />
+                  <span>+43</span>
+                </div>
+                <div class="stat-item">
+                  <img class="stat-bag" src="assets/bag-icon.svg" alt="" width="14" height="17" />
+                  <span>+29</span>
+                </div>
+              </div>
+
+              <!-- Price -->
+              <div class="drop-price" id="dropPrice">24к ₽</div>
+
+              <!-- Sneaker Image -->
+              <div class="sneaker-wrap" id="sneakerWrap">
+                <div class="sneaker-rocker" id="sneakerRocker">
+                  <img class="sneaker-img" src="assets/sneaker-magma.webp" alt="Air Max Pulse Magma" />
+                </div>
+              </div>
+
+              <!-- Bottom Title -->
+              <div class="drop-title" id="dropTitle">
+                <p>Air Max </p>
+                <p>Pulse «Magma»</p>
+              </div>
+
+              <!-- Bottom Arrow Button -->
+              <div class="arrow-btn" id="arrowBtn">
+                <img class="arrow-circle" src="assets/arrow-circle.svg" alt="" width="59" height="59" />
+                <img class="arrow-icon" src="assets/arrow-icon.svg" alt="" width="5" height="10" />
+              </div>
+            </div>
+
+            <!-- Countdown Timer -->
+            <div class="timer-row" id="timerRow">
+              <div class="timer-col timer-col-h">
+                <span class="timer-char" data-slot="h1">0</span><span class="timer-char" data-slot="h2">2</span><span class="timer-char timer-colon">:</span>
+              </div>
+              <div class="timer-col timer-col-m">
+                <span class="timer-char" data-slot="m1">3</span><span class="timer-char" data-slot="m2">5</span><span class="timer-char timer-colon">:</span>
+              </div>
+              <div class="timer-col timer-col-s">
+                <span class="timer-char" data-slot="s1">4</span><span class="timer-char" data-slot="s2">8</span>
+              </div>
+            </div>
+
+            <!-- Timer Labels -->
+            <div class="timer-labels">
+              <span class="timer-label label-hours" id="labelHours">Часов</span>
+              <span class="timer-label label-minutes" id="labelMinutes">Минут</span>
+              <span class="timer-label label-seconds" id="labelSeconds">Секунд</span>
+            </div>
+          </section>
+
+          <!-- Finger Touch Indicator (Screen 1 only) -->
+          <div class="touch-finger" id="touchFinger" aria-hidden="true">
+            <div class="touch-finger-ring"></div>
+            <div class="touch-finger-core"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
