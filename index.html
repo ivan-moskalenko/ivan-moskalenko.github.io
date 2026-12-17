@@ -24,14 +24,14 @@
     />
     <script>
       document.documentElement.classList.add('js');
-      if (!location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('hero-intro-playing');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('hero-entrance');
       }
     </script>
     <link rel="preload" as="image" href="./assets/images/hero/portrait.webp" />
     <link rel="stylesheet" href="./style.css" />
   </head>
-  <body class="home home--rebuild home--hero-2026 footer-is-filled">
+  <body class="home home--rebuild home--hero-2026">
     <div class="site-chrome">
       <div class="site-chrome__bar" aria-hidden="true"></div>
       <a class="hero__mini-signature" href="#top" aria-label="Иван Москаленко — наверх">ИМ</a>
@@ -50,11 +50,11 @@
 
       <div class="hero__actions">
         <a class="hero__button" href="https://t.me/vanmos" target="_blank" rel="noopener noreferrer"><span class="animated-underline">Начать диалог</span></a>
-        <a class="hero__button" href="https://disk.yandex.ru/i/p3_OJeCDXMKfYA" target="_blank" rel="noopener noreferrer"><span class="animated-underline">Резюме</span></a>
+        <a class="hero__button" href="https://disk.yandex.ru/i/p3_OJeCDXMKfYA" target="_blank" rel="noopener noreferrer"><span class="animated-underline">Ре<span class="resume-kern">з</span>юме</span></a>
       </div>
 
       <div class="hero__context-actions">
-        <a class="hero__button" href="https://disk.yandex.ru/i/p3_OJeCDXMKfYA" target="_blank" rel="noopener noreferrer"><span class="animated-underline">Резюме</span></a>
+        <a class="hero__button" href="https://disk.yandex.ru/i/p3_OJeCDXMKfYA" target="_blank" rel="noopener noreferrer"><span class="animated-underline">Ре<span class="resume-kern">з</span>юме</span></a>
         <a class="hero__button" href="https://t.me/vanmos" target="_blank" rel="noopener noreferrer"><span class="animated-underline">Начать диалог</span></a>
       </div>
 
@@ -144,25 +144,15 @@
           </div>
 
           <div class="hero__signature">
-            <svg
-              class="hero__starburst-art"
+            <iframe
+              class="hero__blob-frame"
+              src="./hero-blob/index.html"
+              title=""
               aria-hidden="true"
-              focusable="false"
-              preserveAspectRatio="none"
-              overflow="visible"
-              width="858"
-              height="818"
-              viewBox="0 0 858 818"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                class="hero__starburst-path"
-                pathLength="1"
-                d="M333.236 607.51L346.521 818L457.231 574.996L615.546 674.251L569.048 472.318L807.074 424.402L626.617 355.95L858 167.707L615.546 251.561L747.29 5.13389L528.085 205.356L512.586 0L404.09 243.004L246.883 152.305L294.488 342.259L53.1406 395.31L225.848 465.473L0 648.582L246.883 566.439L115.138 811.155L333.236 607.51Z"
-                fill="#592FF4"
-              />
-            </svg>
+              loading="eager"
+              frameborder="0"
+              scrolling="no"
+            ></iframe>
             <div class="hero__profile">
               <img
                 class="hero__profile-photo"
@@ -172,9 +162,6 @@
                 height="180"
                 fetchpriority="high"
               />
-            </div>
-            <div class="hero__star-badge" aria-hidden="true">
-              <img src="./assets/svg/hero-star-badge.svg" alt="" width="142" height="142" />
             </div>
           </div>
         </div>
@@ -685,7 +672,7 @@
         </div>
       </section>
 
-      <footer id="contacts" class="portfolio-footer is-filled" aria-label="Контакты">
+      <footer id="contacts" class="portfolio-footer" aria-label="Контакты">
         <div class="portfolio-footer__frame">
           <div class="portfolio-footer__grid">
             <a class="portfolio-footer__cell" href="https://t.me/vanmos" target="_blank" rel="noopener noreferrer">
@@ -709,9 +696,6 @@
               <span class="portfolio-footer__link-text">Max</span>
               <span class="portfolio-footer__arrow" aria-hidden="true">→</span>
             </a>
-          </div>
-          <div class="portfolio-footer__star" aria-hidden="true">
-            <img src="./assets/svg/footer-star.svg" alt="" width="462" height="463" />
           </div>
         </div>
       </footer>

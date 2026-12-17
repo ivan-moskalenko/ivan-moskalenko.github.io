@@ -77,26 +77,6 @@
     window.addEventListener('scroll', updateHeroChrome, { passive: true });
     window.addEventListener('resize', updateHeroChrome);
 
-    if (document.documentElement.classList.contains('hero-intro-playing')) {
-      const finishIntro = () => {
-        if (!document.documentElement.classList.contains('hero-intro-playing')) return;
-        document.documentElement.classList.remove('hero-intro-playing');
-        document.documentElement.classList.add('hero-intro-complete');
-        window.removeEventListener('scroll', skipIntroOnScroll);
-      };
-      const skipIntroOnScroll = () => {
-        if (window.scrollY > 32) finishIntro();
-      };
-      if (window.scrollY > 32) {
-        finishIntro();
-      } else {
-        const signaturePath = hero.querySelector('.hero__starburst-path, .hero__signature-art path:last-child');
-        signaturePath?.addEventListener('animationend', finishIntro, { once: true });
-        window.addEventListener('scroll', skipIntroOnScroll, { passive: true });
-        window.setTimeout(finishIntro, 2600);
-      }
-    }
-
     const slideshow = hero.querySelector('.hero__slideshow');
     const slides = Array.from(slideshow?.querySelectorAll('.hero__slide') || []);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -105,17 +85,18 @@
     let slideshowTimer = 0;
     let heroVisible = true;
     let slidesReady = false;
+    let introComplete = reducedMotion.matches || !document.documentElement.classList.contains('hero-entrance');
 
     const updateSlideshow = () => {
       window.clearInterval(slideshowTimer);
       slideshowTimer = 0;
       if (
+        !introComplete ||
         !slidesReady ||
         slides.length < 2 ||
         !heroVisible ||
         document.hidden ||
-        reducedMotion.matches ||
-        document.documentElement.classList.contains('hero-intro-playing')
+        reducedMotion.matches
       ) {
         return;
       }
@@ -137,6 +118,13 @@
         slidesReady = true;
         updateSlideshow();
       });
+
+      if (!introComplete) {
+        window.setTimeout(() => {
+          introComplete = true;
+          updateSlideshow();
+        }, 1720);
+      }
       new IntersectionObserver(([entry]) => {
         heroVisible = entry.isIntersecting;
         updateSlideshow();
@@ -241,9 +229,7 @@
       '.case-page__section',
       '.case-page__concept-pair',
       '.case-page__sheet',
-      '.case-page__next-case',
-      '.portfolio-footer__grid',
-      '.portfolio-footer__star'
+      '.case-page__next-case'
     ];
     document.querySelectorAll(motionSelectors.join(', ')).forEach((node) => node.classList.add('motion-reveal'));
   }
@@ -269,6 +255,25 @@
       );
 
       revealItems.forEach((item) => observer.observe(item));
+    }
+    const footerRevealTarget = document.querySelector('#contacts.portfolio-footer');
+    if (footerRevealTarget && 'IntersectionObserver' in window) {
+      const footerObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-filled');
+              document.body.classList.add('footer-is-filled');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      footerObserver.observe(footerRevealTarget);
+    } else if (footerRevealTarget) {
+      footerRevealTarget.classList.add('is-filled');
+      document.body.classList.add('footer-is-filled');
     }
   }
 
