@@ -647,6 +647,10 @@ main {
   background: var(--surface);
 }
 
+.project-showcase__media:has(> iframe[src*="logo-indaroom"]) {
+  background: #000000;
+}
+
 .project-showcase__media--wide {
   grid-column: 1 / -1;
   aspect-ratio: var(--project-cover-ratio);

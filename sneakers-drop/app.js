@@ -123,6 +123,7 @@
   }
 
   let masterTl = null;
+  let resetTl = null;
   let sneakerRockTl = null;
   let countdownCalls = [];
 
@@ -136,6 +137,10 @@
     if (sneakerRockTl) {
       sneakerRockTl.kill();
       sneakerRockTl = null;
+    }
+    if (resetTl) {
+      resetTl.kill();
+      resetTl = null;
     }
     if (masterTl) {
       masterTl.kill();
@@ -176,18 +181,8 @@
     ]);
   }
 
-  function resetState() {
-    killRunningTweens();
-
-    const logoStartX = getLogoCenterX();
-
-    // Shared header
-    gsap.set(brandLogo, { x: logoStartX, y: 0, opacity: 1 });
-    gsap.set(settingsBtn, { opacity: 0, scale: 0.78, x: 10 });
-    gsap.set(morphAvatar, { opacity: 0, x: 0, y: 0, scale: 1 });
-
-    // Screen 1
-    gsap.set(screen1, { opacity: 1, y: 0 });
+  function resetScreen1State() {
+    gsap.set(screen1, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" });
     gsap.set([s1Title, s1Subtitle, carouselViewport, avatarLabelWrap, s1Dots, s1Hint], {
       opacity: 1,
       y: 0,
@@ -200,12 +195,24 @@
     avatarLabel.textContent = "Пришелец";
     gsap.set(avatarLabel, { opacity: 1, x: 0, y: 0 });
     setDotsInstant(2);
-
-    // Finger indicator
     gsap.set(touchFinger, { opacity: 0, x: 222, y: 382, scale: 1 });
+  }
+
+  function resetState() {
+    killRunningTweens();
+
+    const logoStartX = getLogoCenterX();
+
+    // Shared header
+    gsap.set(brandLogo, { x: logoStartX, y: 0, opacity: 1 });
+    gsap.set(settingsBtn, { opacity: 0, scale: 0.78, x: 10, filter: "blur(0px)" });
+    gsap.set(morphAvatar, { opacity: 0, x: 0, y: 0, scale: 1, filter: "blur(0px)" });
+
+    // Screen 1
+    resetScreen1State();
 
     // Screen 2
-    gsap.set(screen2, { opacity: 0 });
+    gsap.set(screen2, { opacity: 0, scale: 1, filter: "blur(0px)" });
     gsap.set(headingChars, {
       opacity: 0,
       rotationY: 0,
@@ -279,34 +286,31 @@
   }
 
   function startSneakerRocking() {
-    sneakerRockTl = gsap.timeline({ repeat: -1 });
+    sneakerRockTl = gsap.timeline();
     sneakerRockTl
       .to(sneakerRocker, {
-        rotation: -2.4,
-        rotationY: -7,
-        y: -3.5,
-        duration: 1.35,
-        ease: "sine.inOut",
+        rotation: -2,
+        rotationY: -6,
+        y: -5,
+        scale: 1.02,
+        duration: 0.75,
+        ease: "sine.out",
       })
       .to(sneakerRocker, {
-        rotation: 2.6,
-        rotationY: 7,
-        y: 2.5,
-        duration: 2.1,
+        rotation: 2,
+        rotationY: 6,
+        y: 4,
+        scale: 1,
+        duration: 1.5,
         ease: "sine.inOut",
-      })
-      .to(sneakerRocker, {
-        rotation: 0,
-        rotationY: 0,
-        y: 0,
-        duration: 1.25,
-        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true,
       });
   }
 
   function startLiveCountdown() {
-    // 02:35:48 -> 02:35:47 -> 02:35:46 -> 02:35:45
-    const secondsList = ["47", "46", "45"];
+    // 02:35:48 -> 02:35:47 -> 02:35:46 -> 02:35:45 -> 02:35:44
+    const secondsList = ["47", "46", "45", "44"];
     secondsList.forEach((secStr, idx) => {
       const call = gsap.delayedCall(idx + 1, () => {
         if (slotS1.textContent !== secStr[0]) {
@@ -317,8 +321,8 @@
       countdownCalls.push(call);
     });
 
-    // Step 6: Loop back to Screen 1 shortly after hitting 45
-    const loopCall = gsap.delayedCall(3.95, () => {
+    // Step 6: Loop back to Screen 1 on hitting 44
+    const loopCall = gsap.delayedCall(4.35, () => {
       loopBackToScreen1();
     });
     countdownCalls.push(loopCall);
@@ -326,44 +330,87 @@
 
   function loopBackToScreen1() {
     clearCountdown();
-    if (sneakerRockTl) {
-      sneakerRockTl.kill();
-      sneakerRockTl = null;
+    if (resetTl) {
+      resetTl.kill();
+      resetTl = null;
+    }
+    if (masterTl) {
+      masterTl.kill();
+      masterTl = null;
     }
 
     const logoStartX = getLogoCenterX();
 
-    // Clean crossfade back to Screen 1
-    const resetTl = gsap.timeline({
+    // Prepare Screen 1 behind Screen 2 for smooth 0.6s crossfade without freezing the sneaker
+    resetScreen1State();
+    gsap.set(screen1, { opacity: 0, scale: 1.02, filter: "blur(6px)" });
+    gsap.set(s1Title, { opacity: 0, y: 10 });
+    gsap.set([s1Subtitle, carouselViewport, avatarLabelWrap, s1Dots, ctaBtn, s1Hint], {
+      opacity: 0,
+      y: 12,
+    });
+    gsap.set([screen2, settingsBtn, morphAvatar], { scale: 1, filter: "blur(0px)" });
+
+    resetTl = gsap.timeline({
       onComplete: () => {
+        resetTl = null;
         runCycle();
       },
     });
 
     resetTl
-      .to([screen2, settingsBtn, morphAvatar], {
-        opacity: 0,
-        duration: 0.42,
-        ease: "power2.inOut",
-      })
+      .to(
+        [screen2, settingsBtn, morphAvatar],
+        {
+          opacity: 0,
+          scale: 0.96,
+          filter: "blur(6px)",
+          duration: 0.95,
+          ease: "power2.inOut",
+        },
+        0
+      )
       .to(
         brandLogo,
         {
           x: logoStartX,
-          duration: 0.42,
+          duration: 0.95,
           ease: "power2.inOut",
         },
-        "<"
+        0
       )
-      .call(() => {
-        resetState();
-        gsap.set(screen1, { opacity: 0 });
-      })
-      .to(screen1, {
-        opacity: 1,
-        duration: 0.38,
-        ease: "power2.out",
-      });
+      .to(
+        screen1,
+        {
+          opacity: 1,
+          scale: 1,
+          filter: "blur(0px)",
+          duration: 0.95,
+          ease: "power2.inOut",
+        },
+        0
+      )
+      .to(
+        s1Title,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          ease: "power2.out",
+        },
+        0.2
+      )
+      .to(
+        [s1Subtitle, carouselViewport, avatarLabelWrap, s1Dots, ctaBtn, s1Hint],
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          stagger: 0.06,
+          ease: "power2.out",
+        },
+        0.28
+      );
   }
 
   function runCycle() {
@@ -644,6 +691,13 @@
 
     // ==================== STEP 3: Orange Card & Inner Elements (Strict Order) ====================
     tl.addLabel("step3", "step2+=0.42")
+      .call(
+        () => {
+          startSneakerRocking();
+        },
+        null,
+        "step3"
+      )
       // 1. Orange gradient card & sneaker
       .to(
         dropCardBg,
@@ -665,7 +719,7 @@
           duration: 0.48,
           ease: "power2.out",
         },
-        "step3+=0.06"
+        "step3"
       )
       // 2. Top elements: stats pill & price
       .to(
@@ -750,9 +804,8 @@
         { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" },
         `${labelsStart}+=0.22`
       )
-      // ==================== STEP 5: Sneaker Rocking & Live Countdown ====================
+      // ==================== STEP 5: Live Countdown ====================
       .call(() => {
-        startSneakerRocking();
         startLiveCountdown();
       });
   }

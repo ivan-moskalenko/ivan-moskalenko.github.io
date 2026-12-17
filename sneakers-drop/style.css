@@ -497,7 +497,8 @@ body {
   transform: translateX(-50%);
   width: 328.371px;
   height: 316.471px;
-  border-radius: 35.261px;
+  border-radius: 36px;
+  overflow: hidden;
   background: linear-gradient(to right, #f12711, #f5af19);
   opacity: 0;
   will-change: transform, opacity;
@@ -506,17 +507,16 @@ body {
 /* Stats Pill */
 .stats-pill {
   position: absolute;
-  left: 22.04px;
-  top: 323.08px;
-  width: 167.491px;
-  height: 59.063px;
-  border-radius: 2203.835px;
+  left: 20px;
+  top: 323px;
+  border-radius: 999px;
   background: rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(0.882px);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 20px 0 20px;
+  gap: 20px;
+  padding: 16px 20px;
+  z-index: 2;
   opacity: 0;
   will-change: transform, opacity;
 }
@@ -552,8 +552,8 @@ body {
 /* Price */
 .drop-price {
   position: absolute;
-  left: 324.46px;
-  top: 342.03px;
+  left: 321px;
+  top: 342px;
   transform: translateX(-100%);
   font-family: "Geologica", sans-serif;
   font-weight: 500;
@@ -563,6 +563,7 @@ body {
   color: #ffffff;
   text-align: right;
   white-space: nowrap;
+  z-index: 2;
   opacity: 0;
   will-change: transform, opacity;
 }
@@ -570,11 +571,12 @@ body {
 /* Sneaker */
 .sneaker-wrap {
   position: absolute;
-  left: -37.02px;
-  top: 354.81px;
-  width: 414.992px;
-  height: 214.321px;
+  left: -28px;
+  top: 264px;
+  width: 390px;
+  height: auto;
   pointer-events: none;
+  z-index: 2;
   opacity: 0;
   perspective: 900px;
   will-change: transform, opacity;
@@ -583,19 +585,15 @@ body {
 .sneaker-rocker {
   position: relative;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
   transform-origin: 50% 55%;
   transform-style: preserve-3d;
   will-change: transform;
 }
 
 .sneaker-img {
-  position: absolute;
-  left: 0;
-  top: -48.83%;
+  position: relative;
   width: 100%;
-  height: 193.63%;
+  height: auto;
   max-width: none;
   display: block;
   backface-visibility: hidden;
@@ -605,15 +603,17 @@ body {
 /* Bottom Title */
 .drop-title {
   position: absolute;
-  left: 30.85px;
-  top: 570.79px;
+  left: 27px;
+  top: 568px;
+  margin: 0;
   font-family: "Geologica", sans-serif;
   font-weight: 500;
   font-size: 24.076px;
-  line-height: 0.87;
+  line-height: 0.92;
   letter-spacing: -1.2038px;
   color: #ffffff;
   white-space: nowrap;
+  z-index: 2;
   opacity: 0;
   will-change: transform, opacity;
 }
@@ -621,28 +621,30 @@ body {
 /* Bottom Arrow Button */
 .arrow-btn {
   position: absolute;
-  left: 259px;
+  left: 262px;
   top: 554px;
-  width: 59.063px;
-  height: 59.063px;
+  width: 59px;
+  height: 59px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
   opacity: 0;
   will-change: transform, opacity;
 }
 
 .arrow-circle {
-  position: absolute;
-  inset: 0;
-  width: 59.063px;
-  height: 59.063px;
-  display: block;
+  display: none;
 }
 
 .arrow-icon {
-  position: absolute;
-  left: 26.66px;
-  top: 24.9px;
-  width: 5.069px;
-  height: 10.138px;
+  position: static;
+  width: 12px;
+  height: 16px;
+  flex-shrink: 0;
   display: block;
 }
 
