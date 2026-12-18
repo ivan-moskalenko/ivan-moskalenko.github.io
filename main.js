@@ -87,7 +87,18 @@
     let slidesReady = false;
     let introComplete = reducedMotion.matches || !document.documentElement.classList.contains('hero-entrance');
 
-    const updateSlideshow = () => {
+    const advanceSlide = () => {
+      const nextIndex = (activeSlide + 1) % slides.length;
+      const nextSlide = slides[nextIndex];
+      if (!nextSlide.complete || !nextSlide.naturalWidth) return;
+      slides[activeSlide].classList.remove('is-active');
+      slides[activeSlide].setAttribute('aria-hidden', 'true');
+      nextSlide.classList.add('is-active');
+      nextSlide.removeAttribute('aria-hidden');
+      activeSlide = nextIndex;
+    };
+
+    const updateSlideshow = (switchNow = false) => {
       window.clearInterval(slideshowTimer);
       slideshowTimer = 0;
       if (
@@ -101,16 +112,11 @@
         return;
       }
 
-      slideshowTimer = window.setInterval(() => {
-        const nextIndex = (activeSlide + 1) % slides.length;
-        const nextSlide = slides[nextIndex];
-        if (!nextSlide.complete || !nextSlide.naturalWidth) return;
-        slides[activeSlide].classList.remove('is-active');
-        slides[activeSlide].setAttribute('aria-hidden', 'true');
-        nextSlide.classList.add('is-active');
-        nextSlide.removeAttribute('aria-hidden');
-        activeSlide = nextIndex;
-      }, 1000);
+      if (switchNow) {
+        advanceSlide();
+      }
+
+      slideshowTimer = window.setInterval(advanceSlide, 1000);
     };
 
     if (slides.length) {
@@ -122,8 +128,8 @@
       if (!introComplete) {
         window.setTimeout(() => {
           introComplete = true;
-          updateSlideshow();
-        }, 1720);
+          updateSlideshow(true);
+        }, 1680);
       }
       new IntersectionObserver(([entry]) => {
         heroVisible = entry.isIntersecting;

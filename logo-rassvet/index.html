@@ -9,11 +9,33 @@
   <div class="logo-canvas">
     <div class="logo-group">
       <div class="emblem-stage">
+        <div class="emblem-glow" aria-hidden="true"></div>
         <img class="emblem" src="assets/emblem.svg" alt="Рассвет — знак" width="272.227" height="272.227">
       </div>
       <img class="title" src="assets/title.svg" alt="рассвет" width="389.78" height="454.216">
       <img class="subtitle" src="assets/subtitle.svg" alt="отдых без спешки" width="389.78" height="454.216">
     </div>
   </div>
+  <script>
+    (() => {
+      const canvas = document.querySelector('.logo-canvas');
+      if (!canvas) return;
+      const activate = () => canvas.classList.add('is-active');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              activate();
+              obs.disconnect();
+            }
+          },
+          { threshold: 0.05 }
+        );
+        obs.observe(canvas);
+      } else {
+        activate();
+      }
+    })();
+  </script>
 </body>
 </html>

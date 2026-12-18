@@ -39,14 +39,42 @@ body {
   perspective: 900px;
 }
 
+.emblem-glow {
+  position: absolute;
+  inset: -26%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 255, 212, 1) 0%,
+    rgba(208, 232, 160, 0.55) 42%,
+    rgba(61, 71, 41, 0) 72%
+  );
+  opacity: 0.12;
+  transform: scale(0.92);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
 .emblem {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 272.227px;
   height: 272.227px;
+  opacity: 1;
   transform-origin: center center;
   transform-style: preserve-3d;
   backface-visibility: visible;
-  animation: coinSpinCycle 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+.logo-canvas.is-active .emblem {
+  animation: emblemTurn 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s infinite;
+}
+
+.logo-canvas.is-active .emblem-glow {
+  animation: dawnBreath 2.6s ease-in-out 0.15s infinite;
 }
 
 .title {
@@ -56,8 +84,8 @@ body {
   display: block;
   width: 389.78px;
   height: 454.216px;
+  opacity: 1;
   pointer-events: none;
-  animation: titleCycle 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .subtitle {
@@ -67,68 +95,32 @@ body {
   display: block;
   width: 389.78px;
   height: 454.216px;
+  opacity: 1;
   pointer-events: none;
-  animation: subtitleCycle 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-@keyframes coinSpinCycle {
+@keyframes emblemTurn {
   0% {
-    opacity: 0;
-    transform: rotateY(0deg) scale(0.92);
+    transform: rotateY(0deg);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  5% {
-    opacity: 1;
-  }
-  31%,
-  82% {
-    opacity: 1;
-    transform: rotateY(720deg) scale(1);
-  }
-  94%,
+  35%,
   100% {
-    opacity: 0;
-    transform: rotateY(720deg) scale(0.92);
+    transform: rotateY(360deg);
   }
 }
 
-@keyframes titleCycle {
-  0%,
-  23% {
-    opacity: 0;
-    transform: translateY(14px);
+@keyframes dawnBreath {
+  0% {
+    opacity: 0.12;
+    transform: scale(0.92);
   }
-  40%,
-  82% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  94% {
-    opacity: 0;
-    transform: translateY(0);
+  35% {
+    opacity: 0.28;
+    transform: scale(1.15);
   }
   100% {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-@keyframes subtitleCycle {
-  0%,
-  30% {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  47%,
-  82% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  94% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(14px);
+    opacity: 0.12;
+    transform: scale(0.92);
   }
 }
