@@ -374,6 +374,7 @@ main {
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 2;
+  border-radius: 20%;
   overflow: hidden;
 }
 
@@ -537,6 +538,62 @@ main {
   justify-items: center;
   width: min(740px, 100%);
   margin-inline: auto;
+}
+
+.about-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  width: 100%;
+  margin-bottom: 48px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-tools__item {
+  position: relative;
+  flex: 0 0 auto;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.about-tools__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.about-tools__glyph {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 52.174%;
+  height: 52.174%;
+  transform: translate(-50%, -50%);
+  display: block;
+}
+
+.js .about-tools__item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+  transition-delay: calc(var(--tool-index, 0) * 0.08s);
+}
+
+.js .about-tools.is-visible .about-tools__item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .about-tools__item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .about-intro__copy {
@@ -1276,6 +1333,16 @@ a.project-showcase__media:focus-visible .project-showcase__image {
   .home.home--rebuild main > section.about-intro {
     min-height: auto;
     padding: 64px 16px 32px;
+  }
+
+  .about-tools {
+    gap: clamp(8px, 3vw, 25px);
+    margin-bottom: 32px;
+  }
+
+  .about-tools__item {
+    width: clamp(48px, 15vw, 92px);
+    height: clamp(48px, 15vw, 92px);
   }
 
   .about-intro__copy {

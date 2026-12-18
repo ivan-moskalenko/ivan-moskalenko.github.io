@@ -240,6 +240,26 @@
     document.querySelectorAll(motionSelectors.join(', ')).forEach((node) => node.classList.add('motion-reveal'));
   }
 
+  const aboutTools = document.querySelector('.about-tools');
+  if (aboutTools) {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      aboutTools.classList.add('is-visible');
+    } else {
+      const toolsObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      toolsObserver.observe(aboutTools);
+    }
+  }
+
   const revealItems = Array.from(document.querySelectorAll('.reveal, .motion-reveal'));
   if (revealItems.length) {
     if (!('IntersectionObserver' in window)) {
